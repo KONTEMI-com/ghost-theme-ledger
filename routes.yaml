@@ -1,0 +1,18 @@
+routes:
+  /signup/:
+    template: custom-signup
+  /signin/:
+    template: custom-signin
+  /account/:
+    template: custom-account
+  /components/:
+    template: custom-components
+
+collections:
+  /:
+    permalink: /{slug}/
+    template: index
+
+taxonomies:
+  tag: /tag/{slug}/
+  author: /author/{slug}/

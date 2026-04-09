@@ -1,0 +1,7 @@
+{{#has visibility="paid"}}
+    <span class="member-badge member-badge-premium">{{t "Premium"}}</span>
+{{else}}
+    {{#has visibility="members"}}
+        <span class="member-badge member-badge-members">{{t "Members"}}</span>
+    {{/has}}
+{{/has}}

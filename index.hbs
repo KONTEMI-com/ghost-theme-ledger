@@ -1,0 +1,77 @@
+{{!< default}}
+
+{{!-- Hero: Featured Research --}}
+{{#if @custom.show_featured_hero}}
+    {{#get "posts" filter="featured:true" limit="1" include="tags,authors"}}
+        {{#foreach posts}}
+            <section class="hero">
+                <div class="container">
+                    <span class="hero-label">{{t "Featured Research"}}</span>
+                    <h1 class="hero-title">{{title}}</h1>
+                    {{#if custom_excerpt}}
+                        <p class="hero-excerpt">{{custom_excerpt}}</p>
+                    {{else if excerpt}}
+                        <p class="hero-excerpt">{{excerpt}}</p>
+                    {{/if}}
+                    <div class="hero-meta">
+                        {{#primary_author}}
+                            <span>{{name}}</span>
+                        {{/primary_author}}
+                        <span class="hero-meta-separator"></span>
+                        <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMM D, YYYY"}}</time>
+                        <span class="hero-meta-separator"></span>
+                        <span>{{reading_time minute=(t "1 min read") minutes=(t "% min read")}}</span>
+                        {{#has visibility="paid"}}
+                            <span class="hero-badge">{{> "member-badge"}}</span>
+                        {{/has}}
+                    </div>
+                    <a class="hero-cta" href="{{url}}">{{t "Read Research"}} &rarr;</a>
+                </div>
+            </section>
+        {{/foreach}}
+    {{/get}}
+{{/if}}
+
+{{!-- Section Divider --}}
+<div class="container">
+    <div class="section-label">
+        <span class="section-label-text">{{t "Latest Research"}}</span>
+        <div class="section-label-line"></div>
+    </div>
+</div>
+
+{{!-- Post Grid --}}
+<section class="container">
+    <div class="post-grid">
+        {{#foreach posts}}
+            {{#if featured}}
+                {{#if @custom.show_featured_hero}}
+                {{else}}
+                    {{> "post-card"}}
+                {{/if}}
+            {{else}}
+                {{> "post-card"}}
+            {{/if}}
+        {{/foreach}}
+    </div>
+</section>
+
+{{!-- Newsletter CTA --}}
+{{#unless @member}}
+    <div class="container">
+        {{> "cta-newsletter"}}
+    </div>
+{{/unless}}
+
+{{!-- Pagination --}}
+{{#if pagination.pages}}
+    <nav class="pagination container" aria-label="{{t "Pagination"}}">
+        {{#if pagination.prev}}
+            <a href="{{page_url pagination.prev}}">{{t "Newer Posts"}}</a>
+        {{/if}}
+        <span class="page-number">{{t "Page {page} of {pages}" page=pagination.page pages=pagination.pages}}</span>
+        {{#if pagination.next}}
+            <a href="{{page_url pagination.next}}">{{t "Older Posts"}}</a>
+        {{/if}}
+    </nav>
+{{/if}}

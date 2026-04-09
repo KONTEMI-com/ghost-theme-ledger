@@ -1,0 +1,35 @@
+{{!< default}}
+
+<div class="auth-page">
+
+    {{#if @member}}
+        <h1 class="auth-title">{{t "Welcome back"}}</h1>
+        <p class="auth-description">{{t "You're signed in as"}} {{@member.email}}</p>
+        <a class="auth-button" href="/" style="display:inline-flex;text-align:center;justify-content:center">{{t "Back to homepage"}}</a>
+    {{else}}
+
+        <h1 class="auth-title">{{t "Welcome back"}}</h1>
+        <p class="auth-description">{{t "Sign in to your account with a magic link — no password needed."}}</p>
+
+        <form class="auth-form" data-members-form="signin">
+            <div class="auth-form-group">
+                <label class="auth-label" for="signin-email">{{t "Email"}}</label>
+                <input class="auth-input" id="signin-email" type="email" data-members-email placeholder="{{t "you@example.com"}}" required autocomplete="email">
+            </div>
+            <div data-members-error class="auth-error"></div>
+            <button class="auth-button" type="submit">{{t "Send magic link"}}</button>
+        </form>
+
+        <div class="auth-success">
+            <div class="auth-success-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,7 12,13 2,7"/></svg>
+            </div>
+            <h2 class="auth-success-title">{{t "Now check your email!"}}</h2>
+            <p class="auth-success-description">{{t "A sign in link has been sent to your email address. Click the link to securely sign in."}}</p>
+        </div>
+
+        <p class="auth-alternate">{{t "Don't have an account?"}} <a href="/signup/">{{t "Sign up"}}</a></p>
+
+    {{/if}}
+
+</div>

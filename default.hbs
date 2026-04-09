@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="{{@site.locale}}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{meta_title}}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{asset "css/style.css"}}">
+
+    {{ghost_head}}
+
+    {{!-- Post-ghost_head overrides: dark theme card colors --}}
+    <style>
+        :root {
+            --ghost-accent-color: #3B82F6;
+        }
+        .gh-content .kg-callout-card {
+            color: #E8ECF1 !important;
+        }
+        .gh-content .kg-callout-card-white {
+            background-color: #111827 !important;
+            border: 1px solid rgba(255,255,255,0.06) !important;
+        }
+        .gh-content .kg-callout-card-grey {
+            background-color: rgba(59, 130, 246, 0.08) !important;
+        }
+        .gh-content .kg-toggle-card {
+            background: transparent !important;
+            border-color: rgba(255,255,255,0.06) !important;
+        }
+        .gh-content .kg-toggle-heading-text {
+            color: #E8ECF1 !important;
+        }
+        .gh-content .kg-toggle-content {
+            color: #8B95A5 !important;
+        }
+        .gh-content .kg-toggle-card .kg-toggle-card-icon svg path {
+            fill: #8B95A5 !important;
+        }
+        .gh-content .kg-bookmark-container {
+            background: #111827 !important;
+            border-color: rgba(255,255,255,0.06) !important;
+        }
+        .gh-content .kg-bookmark-title {
+            color: #E8ECF1 !important;
+        }
+        .gh-content .kg-bookmark-description {
+            color: #8B95A5 !important;
+        }
+        .gh-content .kg-bookmark-metadata {
+            color: #8B95A5 !important;
+        }
+        .gh-content .kg-file-card-container {
+            background: #111827 !important;
+            border-color: rgba(255,255,255,0.06) !important;
+        }
+        .gh-content .kg-file-card-title {
+            color: #E8ECF1 !important;
+        }
+        .gh-content .kg-file-card-caption,
+        .gh-content .kg-file-card-metadata {
+            color: #8B95A5 !important;
+        }
+        .gh-content .kg-product-card {
+            background: #111827 !important;
+            border-color: rgba(255,255,255,0.06) !important;
+        }
+        .gh-content .kg-product-card-title {
+            color: #E8ECF1 !important;
+        }
+        .gh-content .kg-product-card-description {
+            color: #8B95A5 !important;
+        }
+        .gh-content .kg-header-card {
+            background: #0B1120 !important;
+        }
+        .gh-content .kg-header-card h2,
+        .gh-content .kg-header-card h3 {
+            color: #E8ECF1 !important;
+        }
+        .gh-content .kg-header-card p {
+            color: #8B95A5 !important;
+        }
+        .gh-content .kg-signup-card {
+            background: #111827 !important;
+            border-color: rgba(255,255,255,0.06) !important;
+        }
+        .gh-content .kg-signup-card h2,
+        .gh-content .kg-signup-card h3 {
+            color: #E8ECF1 !important;
+        }
+        .gh-content .kg-signup-card-description {
+            color: #8B95A5 !important;
+        }
+        .gh-content .kg-audio-card {
+            background: #111827 !important;
+            border-color: rgba(255,255,255,0.06) !important;
+        }
+        .gh-content .kg-audio-title {
+            color: #E8ECF1 !important;
+        }
+        .gh-content .kg-btn-accent {
+            background-color: #3B82F6 !important;
+            color: #FFFFFF !important;
+        }
+        .gh-content .kg-video-card .kg-video-title {
+            color: #E8ECF1 !important;
+        }
+    </style>
+</head>
+<body class="{{body_class}}">
+
+    <a href="#main-content" class="skip-to-content">{{t "Skip to content"}}</a>
+
+    {{!-- Site Header --}}
+    <header class="site-header" id="site-header">
+        <div class="site-header-inner container">
+            <a class="site-header-logo" href="{{@site.url}}">
+                {{#if @site.logo}}
+                    <img src="{{@site.logo}}" alt="{{@site.title}}">
+                {{else}}
+                    {{@site.title}}
+                {{/if}}
+            </a>
+
+            <nav class="site-header-nav" aria-label="{{t "Navigation"}}">
+                {{navigation}}
+            </nav>
+
+            <div class="site-header-actions">
+                {{#if @member}}
+                    <a class="site-header-button site-header-button-ghost" href="/account/">{{t "Your account"}}</a>
+                {{else}}
+                    <a class="site-header-button site-header-button-ghost" data-portal="signin">{{t "Sign in"}}</a>
+                    <a class="site-header-button site-header-button-primary" data-portal="signup">{{t "Subscribe"}}</a>
+                {{/if}}
+            </div>
+
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="{{t "Menu"}}" aria-expanded="false">
+                <span class="mobile-menu-icon"></span>
+            </button>
+        </div>
+    </header>
+
+    {{!-- Mobile Menu --}}
+    <div class="mobile-menu" id="mobile-menu">
+        <nav class="mobile-menu-nav" aria-label="{{t "Menu"}}">
+            {{navigation}}
+            <div class="mobile-menu-actions">
+                {{#if @member}}
+                    <a class="mobile-menu-button" href="/account/">{{t "Your account"}}</a>
+                {{else}}
+                    <a class="mobile-menu-button" data-portal="signin">{{t "Sign in"}}</a>
+                    <a class="mobile-menu-button mobile-menu-button-primary" data-portal="signup">{{t "Subscribe"}}</a>
+                {{/if}}
+            </div>
+        </nav>
+    </div>
+
+    <main class="site-content" id="main-content">
+        {{{body}}}
+    </main>
+
+    {{!-- Site Footer --}}
+    <footer class="site-footer">
+        <div class="site-footer-inner container">
+            <div class="site-footer-brand">
+                <a class="site-footer-logo" href="{{@site.url}}">{{@site.title}}</a>
+                {{#if @site.description}}
+                    <p class="site-footer-description">{{@site.description}}</p>
+                {{/if}}
+            </div>
+
+            <div class="site-footer-nav">
+                <h4 class="site-footer-heading">{{t "Navigation"}}</h4>
+                {{navigation}}
+            </div>
+
+            <div class="site-footer-legal">
+                <h4 class="site-footer-heading">{{t "Legal"}}</h4>
+                {{#if @custom.disclosure_text}}
+                    <p class="site-footer-disclosure">{{@custom.disclosure_text}}</p>
+                {{else}}
+                    <p class="site-footer-disclosure">{{t "disclosure_text"}}</p>
+                {{/if}}
+            </div>
+        </div>
+
+        <div class="site-footer-bottom container">
+            <span>&copy; {{date format="YYYY"}} {{@site.title}}</span>
+            <span>{{t "Powered by Ghost"}}</span>
+        </div>
+    </footer>
+
+    {{!-- Back to Top --}}
+    <button class="back-to-top" id="back-to-top" aria-label="{{t "Back to top"}}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <script src="{{asset "js/main.js"}}"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" media="print" onload="this.media='all'">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js" defer></script>
+
+    {{ghost_foot}}
+</body>
+</html>

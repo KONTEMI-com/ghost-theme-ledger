@@ -1,0 +1,18 @@
+<div class="cta-newsletter">
+    <h3 class="cta-newsletter-title">
+        {{#if @custom.newsletter_cta_text}}
+            {{@custom.newsletter_cta_text}}
+        {{else}}
+            {{t "Get Our Research Delivered Weekly"}}
+        {{/if}}
+    </h3>
+    <p class="cta-newsletter-description">{{t "Free market analysis, every Monday morning."}}</p>
+
+    <form class="cta-newsletter-form" data-members-form="subscribe">
+        <input class="cta-newsletter-input" type="email" data-members-email placeholder="{{t "your@email.com"}}" required autocomplete="email" aria-label="{{t "Email"}}">
+        <button class="cta-newsletter-button" type="submit">{{t "Subscribe"}}</button>
+    </form>
+    <div data-members-error style="color:var(--color-error);font-size:var(--font-size-sm);margin-top:var(--space-sm)"></div>
+
+    <p class="cta-newsletter-disclaimer">{{t "Join 5,000+ investors. Unsubscribe anytime."}}</p>
+</div>

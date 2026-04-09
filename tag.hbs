@@ -1,0 +1,31 @@
+{{!< default}}
+
+<header class="archive-header container">
+    <h1 class="archive-title">{{name}}</h1>
+    {{#if description}}
+        <p class="archive-description">{{description}}</p>
+    {{/if}}
+    <p class="archive-count">
+        {{plural ../pagination.total empty=(t "No posts") singular=(t "1 post") plural=(t "% posts")}}
+    </p>
+</header>
+
+<section class="archive-content container">
+    <div class="post-grid">
+        {{#foreach posts}}
+            {{> "post-card"}}
+        {{/foreach}}
+    </div>
+</section>
+
+{{#if pagination.pages}}
+    <nav class="pagination container" aria-label="{{t "Pagination"}}">
+        {{#if pagination.prev}}
+            <a href="{{page_url pagination.prev}}">{{t "Newer Posts"}}</a>
+        {{/if}}
+        <span class="page-number">{{t "Page {page} of {pages}" page=pagination.page pages=pagination.pages}}</span>
+        {{#if pagination.next}}
+            <a href="{{page_url pagination.next}}">{{t "Older Posts"}}</a>
+        {{/if}}
+    </nav>
+{{/if}}

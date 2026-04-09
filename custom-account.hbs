@@ -1,0 +1,44 @@
+{{!< default}}
+
+<div class="account-page">
+
+    {{#if @member}}
+
+        <h1 class="account-title">{{t "Your account"}}</h1>
+        <p class="account-description">{{t "Manage your subscription and account settings."}}</p>
+
+        {{!-- Plan Card --}}
+        <div class="account-card">
+            <div class="account-card-label">{{t "Plan"}}</div>
+            {{#if @member.paid}}
+                <div class="account-card-value">{{t "Paid member"}}</div>
+            {{else}}
+                <div class="account-card-value">{{t "Free member"}}</div>
+            {{/if}}
+        </div>
+
+        {{!-- Actions --}}
+        <div class="account-actions">
+            {{#if @member.paid}}
+                <a class="account-button account-button-primary" data-portal="account">{{t "Manage billing & subscription"}}</a>
+            {{else}}
+                <p style="color:var(--color-text-secondary);font-size:var(--font-size-sm);margin-bottom:var(--space-md)">{{t "Get full access to all research and premium content."}}</p>
+                <a class="account-button account-button-primary" href="/signup/">{{t "View plans"}}</a>
+            {{/if}}
+            <a class="account-button account-button-ghost" data-portal="account/profile">{{t "Your account"}}</a>
+            <a class="account-button account-button-ghost" data-portal="signout">{{t "Sign out"}}</a>
+        </div>
+
+    {{else}}
+
+        <h1 class="account-title">{{t "Your account"}}</h1>
+        <p class="account-description">{{t "Sign in to manage your account and subscription."}}</p>
+
+        <div class="account-actions">
+            <a class="account-button account-button-primary" href="/signin/">{{t "Sign in"}}</a>
+            <a class="account-button account-button-ghost" href="/signup/">{{t "Subscribe"}}</a>
+        </div>
+
+    {{/if}}
+
+</div>

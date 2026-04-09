@@ -1,0 +1,47 @@
+{{!< default}}
+
+{{#post}}
+
+<article class="post-full {{post_class}}">
+
+    {{#if @page.show_title_and_feature_image}}
+    <header class="post-full-header container">
+        <h1 class="post-full-title">{{title}}</h1>
+        {{#if feature_image}}
+        <figure class="post-full-image">
+            <img srcset="{{img_url feature_image size="s"}} 300w,
+                         {{img_url feature_image size="m"}} 600w,
+                         {{img_url feature_image size="l"}} 1200w"
+                 sizes="(max-width: 800px) 100vw, 1200px"
+                 src="{{img_url feature_image size="l"}}"
+                 alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"
+                 loading="eager" fetchpriority="high">
+            {{#if feature_image_caption}}
+                <figcaption>{{feature_image_caption}}</figcaption>
+            {{/if}}
+        </figure>
+        {{/if}}
+    </header>
+    {{/if}}
+
+    <div class="post-layout container">
+        <div class="post-layout-content">
+            <section class="post-full-content gh-content">
+                {{content}}
+            </section>
+
+            {{#if tags}}
+            <footer class="post-full-footer">
+                <div class="post-full-tags">
+                    {{#foreach tags}}
+                        <a href="{{url}}" class="post-tag">{{name}}</a>
+                    {{/foreach}}
+                </div>
+            </footer>
+            {{/if}}
+        </div>
+    </div>
+
+</article>
+
+{{/post}}

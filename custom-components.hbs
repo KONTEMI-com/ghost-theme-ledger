@@ -1,0 +1,862 @@
+{{!< default}}
+
+<div class="components-page container">
+
+    {{!-- Hero Header --}}
+    <div class="components-hero">
+        <h1 class="components-hero-title">{{t "Component Showcase"}}</h1>
+        <p class="components-hero-description">{{t "A reference of all UI components, patterns, and styles used throughout the Ledger theme."}}</p>
+        <nav class="components-nav" aria-label="{{t "Component sections"}}">
+            <a href="#design-system">{{t "Design System"}}</a>
+            <a href="#theme-components">{{t "Theme Components"}}</a>
+            <a href="#ghost-editor-cards">{{t "Ghost Editor Cards"}}</a>
+            <a href="#portal-membership">{{t "Portal & Membership"}}</a>
+            <a href="#custom-interactions">{{t "Custom Interactions"}}</a>
+        </nav>
+    </div>
+
+    {{!-- ================================================================
+         MODULE A: Design System
+         ================================================================ --}}
+
+    <section id="design-system" class="showcase-section">
+        <h2>{{t "Design System"}}</h2>
+        <p>{{t "Everything that defines the Ledger visual language — colors, typography, surfaces, and interactive elements."}}</p>
+
+        {{!-- A1: Color Tokens --}}
+        <section id="color-tokens">
+            <h3>{{t "Color Tokens"}}</h3>
+            <div class="showcase-colors">
+                <div class="showcase-color" style="background: var(--color-bg);"><span>--color-bg</span></div>
+                <div class="showcase-color" style="background: var(--color-surface-1);"><span>--color-surface-1</span></div>
+                <div class="showcase-color" style="background: var(--color-surface-2);"><span>--color-surface-2</span></div>
+                <div class="showcase-color" style="background: var(--color-surface-3);"><span>--color-surface-3</span></div>
+                <div class="showcase-color" style="background: var(--color-text-primary); color: var(--color-bg);"><span>--color-text-primary</span></div>
+                <div class="showcase-color" style="background: var(--color-text-secondary); color: var(--color-bg);"><span>--color-text-secondary</span></div>
+                <div class="showcase-color" style="background: var(--color-text-tertiary); color: var(--color-bg);"><span>--color-text-tertiary</span></div>
+                <div class="showcase-color" style="background: var(--color-accent-solid);"><span>--color-accent-solid</span></div>
+                <div class="showcase-color" style="background: var(--color-accent-hover);"><span>--color-accent-hover</span></div>
+                <div class="showcase-color" style="background: var(--color-ticker-up); color: var(--color-bg);"><span>--color-ticker-up</span></div>
+                <div class="showcase-color" style="background: var(--color-ticker-down); color: var(--color-bg);"><span>--color-ticker-down</span></div>
+                <div class="showcase-color" style="background: var(--color-warning); color: var(--color-bg);"><span>--color-warning</span></div>
+                <div class="showcase-color" style="background: var(--color-premium-gold); color: var(--color-bg);"><span>--color-premium-gold</span></div>
+            </div>
+        </section>
+
+        {{!-- A2: Surface Elevation --}}
+        <section id="surface-elevation">
+            <h3>{{t "Surface Elevation"}}</h3>
+            <div class="showcase-surfaces">
+                <div class="showcase-surface" style="background: var(--color-bg); border: 1px solid var(--color-border);"><span>{{t "Base canvas"}}</span></div>
+                <div class="showcase-surface" style="background: var(--color-surface-1); border: 1px solid var(--color-border);"><span>{{t "Cards, elevated surfaces"}}</span></div>
+                <div class="showcase-surface" style="background: var(--color-surface-2); border: 1px solid var(--color-border);"><span>{{t "Nested surfaces, code blocks"}}</span></div>
+                <div class="showcase-surface" style="background: var(--color-surface-3); border: 1px solid var(--color-border-strong);"><span>{{t "Hover states, active surfaces"}}</span></div>
+            </div>
+        </section>
+
+        {{!-- A3: Typography --}}
+        <section id="typography">
+            <h3>{{t "Typography"}}</h3>
+            <div class="type-specimen">
+                <div class="type-specimen-item">
+                    <div class="type-specimen-meta">
+                        <span class="type-specimen-label">H1</span>
+                        <code>Newsreader 700</code>
+                        <code>2.75rem / 1.2</code>
+                    </div>
+                    <div class="type-specimen-sample">
+                        <h1 style="margin:0;font-family:var(--font-heading);font-size:var(--font-size-4xl);font-weight:var(--font-weight-bold);line-height:var(--line-height-tight)">Market Analysis Heading</h1>
+                    </div>
+                </div>
+                <div class="type-specimen-item">
+                    <div class="type-specimen-meta">
+                        <span class="type-specimen-label">H2</span>
+                        <code>Newsreader 700</code>
+                        <code>2.25rem / 1.2</code>
+                    </div>
+                    <div class="type-specimen-sample">
+                        <h2 style="margin:0;font-family:var(--font-heading);font-size:var(--font-size-3xl);font-weight:var(--font-weight-bold);line-height:var(--line-height-tight)">Section Heading</h2>
+                    </div>
+                </div>
+                <div class="type-specimen-item">
+                    <div class="type-specimen-meta">
+                        <span class="type-specimen-label">H3</span>
+                        <code>Newsreader 600</code>
+                        <code>1.875rem / 1.2</code>
+                    </div>
+                    <div class="type-specimen-sample">
+                        <h3 style="margin:0;font-family:var(--font-heading);font-size:var(--font-size-2xl);font-weight:var(--font-weight-semibold);line-height:var(--line-height-tight)">Subsection Heading</h3>
+                    </div>
+                </div>
+                <div class="type-specimen-item">
+                    <div class="type-specimen-meta">
+                        <span class="type-specimen-label">H4</span>
+                        <code>Newsreader 600</code>
+                        <code>1.5rem / 1.2</code>
+                    </div>
+                    <div class="type-specimen-sample">
+                        <h4 style="margin:0;font-family:var(--font-heading);font-size:var(--font-size-xl);font-weight:var(--font-weight-semibold);line-height:var(--line-height-tight)">Card Title Heading</h4>
+                    </div>
+                </div>
+                <div class="type-specimen-item">
+                    <div class="type-specimen-meta">
+                        <span class="type-specimen-label">BODY</span>
+                        <code>Inter 400</code>
+                        <code>1.125rem / 1.7</code>
+                    </div>
+                    <div class="type-specimen-sample">
+                        <p style="margin:0">The Federal Reserve's latest decision on interest rates has significant implications for both equity and fixed-income markets. This analysis explores the potential outcomes.</p>
+                    </div>
+                </div>
+                <div class="type-specimen-item">
+                    <div class="type-specimen-meta">
+                        <span class="type-specimen-label">SMALL</span>
+                        <code>Inter 400</code>
+                        <code>1rem / 1.5</code>
+                    </div>
+                    <div class="type-specimen-sample">
+                        <p style="margin:0;font-size:var(--font-size-sm);color:var(--color-text-secondary)">Apr 8, 2026 &middot; 8 min read &middot; John Smith</p>
+                    </div>
+                </div>
+                <div class="type-specimen-item">
+                    <div class="type-specimen-meta">
+                        <span class="type-specimen-label">DATA</span>
+                        <code>JetBrains Mono 500</code>
+                        <code>1rem / 1.5</code>
+                    </div>
+                    <div class="type-specimen-sample">
+                        <p style="margin:0;font-family:var(--font-data);font-weight:var(--font-weight-medium)"><span class="value-up">+2.34%</span> &nbsp; <span class="value-down">-1.67%</span> &nbsp; $4,892.15 &nbsp; 1,234,567</p>
+                    </div>
+                </div>
+                <div class="type-specimen-item">
+                    <div class="type-specimen-meta">
+                        <span class="type-specimen-label">INLINE</span>
+                        <code>{{t "Bold, italic, link, code"}}</code>
+                    </div>
+                    <div class="type-specimen-sample">
+                        <p style="margin:0"><strong>Bold text</strong>, <em>italic text</em>, <a href="#">linked text</a>, <code>inline code</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {{!-- A4: Code Block --}}
+        <section id="code-block">
+            <h3>{{t "Code Block"}}</h3>
+            <div class="showcase-code-block">
+                <div class="showcase-code-header">
+                    <div class="showcase-code-dots">
+                        <span class="showcase-code-dot"></span>
+                        <span class="showcase-code-dot"></span>
+                        <span class="showcase-code-dot"></span>
+                    </div>
+                    <span class="showcase-code-filename">portfolio.js</span>
+                </div>
+                <div class="showcase-code-body">
+                    <pre><code class="language-javascript">function calculateReturns(portfolio) {
+    const totalValue = portfolio.reduce((sum, position) => {
+        return sum + position.shares * position.currentPrice;
+    }, 0);
+
+    const totalCost = portfolio.reduce((sum, position) => {
+        return sum + position.shares * position.avgCost;
+    }, 0);
+
+    return {
+        value: totalValue,
+        gain: totalValue - totalCost,
+        returnPct: ((totalValue - totalCost) / totalCost * 100).toFixed(2)
+    };
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        {{!-- A5: Buttons --}}
+        <section id="buttons">
+            <h3>{{t "Buttons"}}</h3>
+            <div class="showcase-buttons">
+                <a class="btn btn-primary" href="#">{{t "Primary"}}</a>
+                <a class="btn btn-secondary" href="#">{{t "Secondary"}}</a>
+                <a class="btn btn-ghost" href="#">{{t "Ghost"}}</a>
+            </div>
+        </section>
+    </section>
+
+    {{!-- ================================================================
+         MODULE B: Theme Components
+         ================================================================ --}}
+
+    <section id="theme-components" class="showcase-section">
+        <h2>{{t "Theme Components"}}</h2>
+        <p>{{t "Real content rendered through theme partials using Ghost data queries."}}</p>
+
+        {{!-- B1: Post Cards --}}
+        <section id="post-cards">
+            <h3>{{t "Post Cards"}}</h3>
+            {{#get "posts" limit="3" include="tags,authors" as |items|}}
+                {{#if items}}
+                    <div class="post-grid">
+                        {{#foreach items}}
+                            {{> "post-card"}}
+                        {{/foreach}}
+                    </div>
+                {{else}}
+                    <p style="color:var(--color-text-tertiary)">{{t "No posts available. Create some posts to see card previews here."}}</p>
+                {{/if}}
+            {{/get}}
+        </section>
+
+        {{!-- B2: Category Cards --}}
+        <section id="category-cards">
+            <h3>{{t "Category Cards"}}</h3>
+            {{#get "tags" filter="visibility:public" limit="4" as |tags|}}
+                {{#if tags}}
+                    <div class="showcase-grid-2">
+                        {{#foreach tags}}
+                            <a class="category-card" href="{{url}}">
+                                <div>
+                                    <div class="category-card-name">{{name}}</div>
+                                    <div class="category-card-count">{{count.posts}} {{t "posts"}}</div>
+                                </div>
+                            </a>
+                        {{/foreach}}
+                    </div>
+                {{else}}
+                    <p style="color:var(--color-text-tertiary)">{{t "No public tags available. Create tags to see category cards here."}}</p>
+                {{/if}}
+            {{/get}}
+        </section>
+
+        {{!-- B3: Data Table (Ledger-specific) --}}
+        <section id="data-table">
+            <h3>{{t "Data Table"}}</h3>
+            <div class="showcase-data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>{{t "Ticker"}}</th>
+                            <th>{{t "Price"}}</th>
+                            <th>{{t "Change"}}</th>
+                            <th>{{t "Volume"}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="font-weight:var(--font-weight-semibold)">AAPL</td>
+                            <td>$198.45</td>
+                            <td class="value-up">+2.34%</td>
+                            <td>48.2M</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:var(--font-weight-semibold)">MSFT</td>
+                            <td>$412.78</td>
+                            <td class="value-down">-0.87%</td>
+                            <td>22.1M</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:var(--font-weight-semibold)">GOOGL</td>
+                            <td>$175.23</td>
+                            <td class="value-up">+1.45%</td>
+                            <td>31.5M</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:var(--font-weight-semibold)">AMZN</td>
+                            <td>$187.92</td>
+                            <td class="value-down">-1.23%</td>
+                            <td>55.8M</td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:var(--font-weight-semibold)">NVDA</td>
+                            <td>$892.15</td>
+                            <td class="value-up">+4.56%</td>
+                            <td>62.3M</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        {{!-- B4: Author Credibility Card (Ledger-specific) --}}
+        <section id="author-credibility-card">
+            <h3>{{t "Author Credibility Card"}}</h3>
+            {{#get "authors" limit="1" as |authors|}}
+                {{#foreach authors}}
+                    <div class="author-credibility">
+                        <div class="author-credibility-top">
+                            {{#if profile_image}}
+                                <img class="author-credibility-avatar" src="{{img_url profile_image size="m"}}" alt="{{name}}" loading="lazy" width="64" height="64">
+                            {{/if}}
+                            <div>
+                                <h4 class="author-credibility-name"><a href="{{url}}">{{name}}</a></h4>
+                                {{#if bio}}
+                                    <p class="author-credibility-role">{{bio}}</p>
+                                {{/if}}
+                                <div class="author-credibility-social">
+                                    {{#if website}}
+                                        <a href="{{website}}" target="_blank" rel="noopener noreferrer" aria-label="Website">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                        </a>
+                                    {{/if}}
+                                    {{#if twitter}}
+                                        <a href="https://twitter.com/{{twitter}}" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                                        </a>
+                                    {{/if}}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="author-credibility-metrics">
+                            <div class="author-credibility-metric">
+                                <span class="author-credibility-metric-value">10+</span>
+                                <span class="author-credibility-metric-label">{{t "Years"}}</span>
+                            </div>
+                            <div class="author-credibility-metric">
+                                <span class="author-credibility-metric-value">500+</span>
+                                <span class="author-credibility-metric-label">{{t "Reports"}}</span>
+                            </div>
+                            <div class="author-credibility-metric">
+                                <span class="author-credibility-metric-value">87%</span>
+                                <span class="author-credibility-metric-label">{{t "Accuracy"}}</span>
+                            </div>
+                            <div class="author-credibility-metric">
+                                <span class="author-credibility-metric-value">2.4K</span>
+                                <span class="author-credibility-metric-label">{{t "Subscribers"}}</span>
+                            </div>
+                        </div>
+                        <p class="author-credibility-disclosure">{{t "Disclosure"}}: {{t "disclosure_text"}}</p>
+                    </div>
+                {{/foreach}}
+            {{/get}}
+        </section>
+    </section>
+
+    {{!-- ================================================================
+         MODULE C: Ghost Editor Cards
+         ================================================================ --}}
+
+    <section id="ghost-editor-cards" class="showcase-section">
+        <h2>{{t "Ghost Editor Cards"}}</h2>
+        <p>{{t "All Ghost editor card types rendered with theme styles."}}</p>
+
+        <div class="gh-content">
+
+            {{!-- C1: Image Cards --}}
+            <section id="image-cards">
+                <h3>{{t "Image Cards"}}</h3>
+
+                <figure class="kg-card kg-image-card kg-width-wide kg-card-hascaption">
+                    <img class="kg-image" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&h=675&fit=crop" alt="{{t "Wide image with caption — market data visualization"}}" loading="lazy" width="1200" height="675">
+                    <figcaption>{{t "Wide image with caption — market data visualization"}}</figcaption>
+                </figure>
+            </section>
+
+            {{!-- C2: Gallery Card --}}
+            <section id="gallery-card">
+                <h3>{{t "Gallery Card"}}</h3>
+                <figure class="kg-card kg-gallery-card kg-width-wide">
+                    <div class="kg-gallery-container">
+                        <div class="kg-gallery-row">
+                            <div class="kg-gallery-image"><img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=600&h=400&fit=crop" alt="{{t "Market data visualization"}}" loading="lazy"></div>
+                            <div class="kg-gallery-image"><img src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=600&h=400&fit=crop" alt="{{t "Financial chart analysis"}}" loading="lazy"></div>
+                            <div class="kg-gallery-image"><img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=600&h=400&fit=crop" alt="{{t "Global market overview"}}" loading="lazy"></div>
+                        </div>
+                    </div>
+                </figure>
+            </section>
+
+            {{!-- C3: Embed Cards --}}
+            <section id="embed-cards">
+                <h3>{{t "Embed Cards"}}</h3>
+                <figure class="kg-card kg-embed-card">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="{{t "YouTube embed — responsive video player"}}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" style="width:100%;aspect-ratio:16/9;height:auto;border-radius:var(--radius-md)"></iframe>
+                    <figcaption>{{t "YouTube embed — responsive video player"}}</figcaption>
+                </figure>
+
+                <figure class="kg-card kg-embed-card" style="margin-top:var(--gap-lg)">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.99!2d2.2945!3d48.8584!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e2964e34e2d%3A0x8ddca9ee380ef7e0!2sEiffel%20Tower!5e0!3m2!1sen!2sfr!4v1" width="600" height="300" style="width:100%;height:300px;border:0;border-radius:var(--radius-md)" allowfullscreen="" loading="lazy" title="{{t "Google Maps embed"}}"></iframe>
+                    <figcaption>{{t "Google Maps embed"}}</figcaption>
+                </figure>
+            </section>
+
+            {{!-- C4: Bookmark Card --}}
+            <section id="bookmark-card">
+                <h3>{{t "Bookmark Card"}}</h3>
+                <figure class="kg-card kg-bookmark-card">
+                    <a class="kg-bookmark-container" href="https://ghost.org">
+                        <div class="kg-bookmark-content">
+                            <div class="kg-bookmark-title">Ghost: The Creator Economy Platform</div>
+                            <div class="kg-bookmark-description">The world's most popular modern publishing platform for creating a new media business. Used by Apple, Stripe, and the BBC.</div>
+                            <div class="kg-bookmark-metadata">
+                                <img class="kg-bookmark-icon" src="https://ghost.org/favicon.ico" alt="" loading="lazy">
+                                <span class="kg-bookmark-author">Ghost</span>
+                                <span class="kg-bookmark-publisher">ghost.org</span>
+                            </div>
+                        </div>
+                        <div class="kg-bookmark-thumbnail">
+                            <img src="https://ghost.org/images/meta/ghost.png" alt="" loading="lazy">
+                        </div>
+                    </a>
+                </figure>
+            </section>
+
+            {{!-- C5: Callout Cards --}}
+            <section id="callout-cards">
+                <h3>{{t "Callout Cards"}}</h3>
+                <div class="kg-card kg-callout-card kg-callout-card-blue"><div class="kg-callout-emoji">💡</div><div class="kg-callout-text">{{t "Tip: Use CSS custom properties for consistent theming."}}</div></div>
+                <div class="kg-card kg-callout-card kg-callout-card-red" style="margin-top:var(--gap-sm)"><div class="kg-callout-emoji">⚠️</div><div class="kg-callout-text">{{t "Warning: This content requires a paid membership."}}</div></div>
+                <div class="kg-card kg-callout-card kg-callout-card-green" style="margin-top:var(--gap-sm)"><div class="kg-callout-emoji">✅</div><div class="kg-callout-text">{{t "Success: Your subscription has been activated."}}</div></div>
+                <div class="kg-card kg-callout-card kg-callout-card-yellow" style="margin-top:var(--gap-sm)"><div class="kg-callout-emoji">📝</div><div class="kg-callout-text">{{t "Note: This article was updated to reflect the latest data."}}</div></div>
+                <div class="kg-card kg-callout-card kg-callout-card-grey" style="margin-top:var(--gap-sm)"><div class="kg-callout-emoji">📎</div><div class="kg-callout-text">{{t "Reference: See the methodology section for data sources."}}</div></div>
+            </section>
+
+            {{!-- C6: Toggle Cards --}}
+            <section id="toggle-cards">
+                <h3>{{t "Toggle Cards"}}</h3>
+                <div class="kg-card kg-toggle-card" data-kg-toggle-state="close">
+                    <div class="kg-toggle-heading">
+                        <h4 class="kg-toggle-heading-text">{{t "What data sources does Ledger support?"}}</h4>
+                        <button class="kg-toggle-card-icon" aria-label="Expand"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 4v16m8-8H4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+                    </div>
+                    <div class="kg-toggle-content"><p>{{t "Ledger works with any data you include in Ghost posts. Tables with financial data are automatically styled with alternating rows and monospace numbers."}}</p></div>
+                </div>
+                <div class="kg-card kg-toggle-card" data-kg-toggle-state="close" style="margin-top:var(--gap-sm)">
+                    <div class="kg-toggle-heading">
+                        <h4 class="kg-toggle-heading-text">{{t "How do I customize the accent color?"}}</h4>
+                        <button class="kg-toggle-card-icon" aria-label="Expand"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 4v16m8-8H4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+                    </div>
+                    <div class="kg-toggle-content"><p>{{t "Go to Ghost Admin > Settings > Design > Brand. Change the accent color and it will propagate through all CSS custom properties."}}</p></div>
+                </div>
+            </section>
+
+            {{!-- C7: Button Card --}}
+            <section id="button-card">
+                <h3>{{t "Button Card"}}</h3>
+                <div class="kg-card kg-button-card kg-align-center">
+                    <a href="#" class="kg-btn kg-btn-accent">{{t "Read Full Report"}}</a>
+                </div>
+            </section>
+
+            {{!-- C8: Header Cards --}}
+            <section id="header-cards">
+                <h3>{{t "Header Cards"}}</h3>
+                <div class="kg-card kg-header-card" style="padding:var(--space-3xl);text-align:center;background:var(--color-surface-1);border-radius:var(--radius-lg);min-height:auto">
+                    <h4 class="kg-header-card-heading" style="font-size:var(--font-size-3xl);margin-bottom:var(--space-sm)">{{t "Market Intelligence"}}</h4>
+                    <p class="kg-header-card-subheading">{{t "Data-driven insights for the modern investor."}}</p>
+                </div>
+
+                <div class="kg-card kg-header-card" style="margin-top:var(--gap);padding:var(--space-3xl);text-align:center;background:linear-gradient(135deg, var(--color-surface-2), var(--color-bg));background-image:url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&h=400&fit=crop');background-size:cover;background-position:center;border-radius:var(--radius-lg);position:relative;min-height:auto">
+                    <div style="position:relative;z-index:1;text-shadow:0 2px 8px rgba(0,0,0,0.6)">
+                        <h4 class="kg-header-card-heading" style="font-size:var(--font-size-3xl);margin-bottom:var(--space-sm)">{{t "Deep Analysis"}}</h4>
+                        <p class="kg-header-card-subheading">{{t "Understanding market dynamics through rigorous research"}}</p>
+                    </div>
+                </div>
+            </section>
+
+            {{!-- C9: Audio Card --}}
+            <section id="audio-card">
+                <h3>{{t "Audio Card"}}</h3>
+                <p style="font-size:var(--font-size-xs);color:var(--color-text-tertiary);margin-bottom:var(--space-sm)">{{t "Static Mockup"}}</p>
+                <div class="kg-card kg-audio-card" style="padding:var(--gap);border-radius:var(--radius-md)">
+                    <div style="display:flex;align-items:center;gap:var(--gap)">
+                        <div style="width:60px;height:60px;background:var(--color-surface-2);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--color-accent-solid)"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        </div>
+                        <div style="flex:1;min-width:0">
+                            <div class="kg-audio-title" style="font-weight:var(--font-weight-semibold);margin-bottom:var(--space-xs)">{{t "Episode 12: Market Outlook Q2 2026"}}</div>
+                            <div style="height:4px;background:var(--color-surface-2);border-radius:2px;margin-bottom:var(--space-xs)"><div style="width:35%;height:100%;background:var(--color-accent-solid);border-radius:2px"></div></div>
+                            <div style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">12:45 / 36:20</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {{!-- C10: Video Card --}}
+            <section id="video-card">
+                <h3>{{t "Video Card"}}</h3>
+                <figure class="kg-card kg-video-card" style="border-radius:var(--radius-md);overflow:hidden">
+                    <div style="aspect-ratio:16/9;background:var(--color-surface-2);display:flex;align-items:center;justify-content:center">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="var(--color-text-tertiary)"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    </div>
+                </figure>
+            </section>
+
+            {{!-- C11: File Card --}}
+            <section id="file-card">
+                <h3>{{t "File Card"}}</h3>
+                <div class="kg-card kg-file-card">
+                    <a class="kg-file-card-container" href="#">
+                        <div class="kg-file-card-contents">
+                            <div class="kg-file-card-title">{{t "Ledger Theme Documentation"}}</div>
+                            <div class="kg-file-card-caption">{{t "Complete setup guide and configuration reference"}}</div>
+                            <div class="kg-file-card-metadata">
+                                <span class="kg-file-card-filesize">PDF &middot; 2.4 MB</span>
+                            </div>
+                        </div>
+                        <div class="kg-file-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            {{!-- C12: Product Card --}}
+            <section id="product-card">
+                <h3>{{t "Product Card"}}</h3>
+                <div class="kg-card kg-product-card" style="padding:var(--gap-lg);border-radius:var(--radius-lg)">
+                    <div class="kg-product-card-container">
+                        <div class="kg-product-card-title-container">
+                            <h4 class="kg-product-card-title">{{t "Market Analysis Toolkit"}}</h4>
+                        </div>
+                        <p class="kg-product-card-description">{{t "Professional-grade research templates with data tables, chart placeholders, and disclosure sections. Built for serious financial analysis."}}</p>
+                        <a href="#" class="kg-btn kg-btn-accent" style="margin-top:var(--space-md)">{{t "Learn More"}}</a>
+                    </div>
+                </div>
+            </section>
+
+            {{!-- C13: Signup Card --}}
+            <section id="signup-card">
+                <h3>{{t "Signup Card"}}</h3>
+                <div class="kg-card kg-signup-card" style="padding:var(--space-3xl);text-align:center;border-radius:var(--radius-lg)">
+                    <h4 style="font-size:var(--font-size-2xl);font-weight:var(--font-weight-bold);margin-bottom:var(--space-sm)">{{t "Subscribe for Full Access"}}</h4>
+                    <p class="kg-signup-card-description" style="margin-bottom:var(--gap)">{{t "Get premium research, weekly analysis, and exclusive data tables."}}</p>
+                    <div style="display:flex;gap:var(--space-sm);max-width:400px;margin:0 auto">
+                        <input type="email" placeholder="{{t "you@example.com"}}" style="flex:1;padding:12px 16px;background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:var(--radius-md);color:var(--color-text-primary);font-size:var(--font-size-sm)" disabled>
+                        <button class="kg-btn kg-btn-accent" disabled style="padding:12px 24px">{{t "Subscribe"}}</button>
+                    </div>
+                </div>
+            </section>
+
+            {{!-- C14: Content Elements --}}
+            <section id="content-elements">
+                <h3>{{t "Content Elements"}}</h3>
+
+                <blockquote>
+                    <p>{{t "The best way to predict the future is to study the past. Markets are cyclical — understanding patterns gives you an edge."}}</p>
+                </blockquote>
+
+                <aside class="kg-blockquote-alt" style="margin:2em 0;padding:var(--gap);background:var(--color-surface-1);border-left:3px solid var(--color-accent-solid);border-radius:0 var(--radius-md) var(--radius-md) 0;font-style:italic;color:var(--color-text-secondary)">
+                    <p style="margin:0">This is an aside-style blockquote for supplementary commentary that enriches the main narrative without interrupting its flow.</p>
+                </aside>
+
+                <hr>
+
+                <ul>
+                    <li>{{t "Fundamental analysis frameworks"}}</li>
+                    <li>{{t "Technical indicator methodologies"}}</li>
+                    <li>{{t "Portfolio risk management strategies"}}</li>
+                </ul>
+
+                <ol>
+                    <li>{{t "Define the investment thesis"}}</li>
+                    <li>{{t "Analyze financial statements and metrics"}}</li>
+                    <li>{{t "Evaluate risk-reward and make allocation decisions"}}</li>
+                </ol>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>{{t "Ticker"}}</th>
+                            <th>{{t "Price"}}</th>
+                            <th>{{t "Change"}}</th>
+                            <th>{{t "Volume"}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>SPY</td><td>$523.45</td><td class="value-up">+0.82%</td><td>78.4M</td></tr>
+                        <tr><td>QQQ</td><td>$441.23</td><td class="value-up">+1.15%</td><td>45.2M</td></tr>
+                        <tr><td>IWM</td><td>$198.67</td><td class="value-down">-0.34%</td><td>28.9M</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+        </div>{{!-- .gh-content --}}
+    </section>
+
+    {{!-- ================================================================
+         MODULE D: Portal & Membership
+         ================================================================ --}}
+
+    <section id="portal-membership" class="showcase-section">
+        <h2>{{t "Portal & Membership"}}</h2>
+        <p>{{t "Authentication flows, subscription forms, pricing tiers, content gating, and member account states."}}</p>
+
+        {{!-- D1: Sign In Form --}}
+        <section id="sign-in-form">
+            <h3>{{t "Sign In Form"}}</h3>
+            <div class="showcase-card" style="max-width:400px">
+                <h4 style="font-family:var(--font-heading);font-size:var(--font-size-2xl);font-weight:var(--font-weight-bold);margin-bottom:var(--space-sm)">{{t "Welcome back"}}</h4>
+                <p style="font-size:var(--font-size-sm);color:var(--color-text-secondary);margin-bottom:var(--gap)">{{t "Sign in to your account with a magic link — no password needed."}}</p>
+                <div class="auth-form-group">
+                    <label class="auth-label">{{t "Email"}}</label>
+                    <input class="auth-input" type="email" placeholder="{{t "you@example.com"}}" disabled>
+                </div>
+                <button class="auth-button" disabled>{{t "Send magic link"}}</button>
+                <p class="auth-alternate">{{t "Don't have an account?"}} <a href="#">{{t "Sign up"}}</a></p>
+            </div>
+        </section>
+
+        {{!-- D2: Sign Up Form --}}
+        <section id="sign-up-form">
+            <h3>{{t "Sign Up Form"}}</h3>
+            <div class="showcase-card" style="max-width:400px">
+                <h4 style="font-family:var(--font-heading);font-size:var(--font-size-2xl);font-weight:var(--font-weight-bold);margin-bottom:var(--space-sm)">{{t "Create your free account"}}</h4>
+                <p style="font-size:var(--font-size-sm);color:var(--color-text-secondary);margin-bottom:var(--gap)">{{t "Get access to free research, newsletters, and more."}}</p>
+                <div class="auth-form-group">
+                    <label class="auth-label">{{t "Name"}}</label>
+                    <input class="auth-input" type="text" placeholder="{{t "Your name"}}" disabled>
+                </div>
+                <div class="auth-form-group">
+                    <label class="auth-label">{{t "Email"}}</label>
+                    <input class="auth-input" type="email" placeholder="{{t "you@example.com"}}" disabled>
+                </div>
+                <button class="auth-button" disabled>{{t "Create account"}}</button>
+                <p class="auth-alternate">{{t "Already have an account?"}} <a href="#">{{t "Sign in"}}</a></p>
+            </div>
+        </section>
+
+        {{!-- D3: Magic Link Confirmation --}}
+        <section id="magic-link-confirmation">
+            <h3>{{t "Magic Link Confirmation"}}</h3>
+            <div class="showcase-card" style="max-width:400px;text-align:center">
+                <div style="color:var(--color-accent-solid);margin-bottom:var(--gap)">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,7 12,13 2,7"/></svg>
+                </div>
+                <h4 style="font-family:var(--font-heading);font-size:var(--font-size-2xl);font-weight:var(--font-weight-bold);margin-bottom:var(--space-sm)">{{t "Now check your email!"}}</h4>
+                <p style="font-size:var(--font-size-sm);color:var(--color-text-secondary)">{{t "A sign in link has been sent to your email address. Click the link to securely sign in."}}</p>
+            </div>
+        </section>
+
+        {{!-- D4: Newsletter Subscription --}}
+        <section id="newsletter-subscription">
+            <h3>{{t "Newsletter Subscription"}}</h3>
+            {{> "cta-newsletter"}}
+
+            <div style="margin-top:var(--gap-lg)">
+                <p class="showcase-label">{{t "Standalone Newsletter Form"}}</p>
+                <p style="font-size:var(--font-size-sm);color:var(--color-text-tertiary);margin-bottom:var(--space-md)">{{t "Minimal form with newsletter targeting."}}</p>
+                <form style="display:flex;gap:var(--space-sm);max-width:480px">
+                    <input class="cta-newsletter-input" type="email" placeholder="{{t "you@example.com"}}" disabled aria-label="{{t "Email"}}">
+                    <button class="cta-newsletter-button" disabled>{{t "Subscribe"}}</button>
+                </form>
+            </div>
+        </section>
+
+        {{!-- D5: Pricing Tiers --}}
+        <section id="pricing-tiers">
+            <h3>{{t "Pricing Tiers"}}</h3>
+            <div class="pricing-grid" style="max-width:720px">
+                <div class="pricing-card">
+                    <h4 class="pricing-card-name">{{t "Free"}}</h4>
+                    <div class="pricing-card-price">$0 <span class="pricing-card-period">{{t "per month"}}</span></div>
+                    <ul class="pricing-card-benefits">
+                        <li>{{t "All free articles"}}</li>
+                        <li>{{t "Weekly newsletter"}}</li>
+                    </ul>
+                    <span class="pricing-card-cta pricing-card-cta-secondary">{{t "Get Started"}}</span>
+                </div>
+                <div class="pricing-card pricing-card-premium">
+                    <span class="pricing-card-badge">{{t "Most Popular"}}</span>
+                    <h4 class="pricing-card-name">{{t "Premium"}}</h4>
+                    <div class="pricing-card-price">$12 <span class="pricing-card-period">{{t "per month"}}</span></div>
+                    <ul class="pricing-card-benefits">
+                        <li>{{t "All free content"}}</li>
+                        <li>{{t "Premium research reports"}}</li>
+                        <li>{{t "Exclusive data tables & models"}}</li>
+                    </ul>
+                    <span class="pricing-card-cta pricing-card-cta-primary">{{t "Subscribe Now"}}</span>
+                </div>
+            </div>
+        </section>
+
+        {{!-- D6: Content Gate --}}
+        <section id="content-gate">
+            <h3>{{t "Content Gate"}}</h3>
+
+            <p class="showcase-label">{{t "Content Gate — Logged Out"}}</p>
+            <div class="showcase-card">
+                <p style="color:var(--color-text-secondary);margin-bottom:var(--gap)">{{t "This is a preview of the gated content. The text fades out and a paywall CTA appears below..."}}</p>
+                <div style="height:60px;background:linear-gradient(to bottom, transparent, var(--color-surface-1))"></div>
+                <div style="text-align:center;padding:var(--gap-lg) var(--gap)">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-tertiary)" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <h4 style="font-family:var(--font-heading);font-size:var(--font-size-xl);font-weight:var(--font-weight-bold);margin:var(--space-md) 0 var(--space-sm)">{{t "This research is for premium subscribers"}}</h4>
+                    <p style="font-size:var(--font-size-sm);color:var(--color-text-secondary);margin-bottom:var(--gap)">{{t "Subscribe for full access to our market analysis and investment research."}}</p>
+                    <div style="display:flex;gap:var(--space-sm);justify-content:center">
+                        <span class="btn btn-primary">{{t "View Plans"}}</span>
+                        <span class="btn btn-secondary">{{t "Sign in"}}</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="showcase-label" style="margin-top:var(--gap-lg)">{{t "Content Gate — Needs Upgrade"}}</p>
+            <div class="showcase-card">
+                <p style="color:var(--color-text-secondary);margin-bottom:var(--gap)">{{t "This is a preview of paid content. The member needs to upgrade their plan to access the full article..."}}</p>
+                <div style="height:60px;background:linear-gradient(to bottom, transparent, var(--color-surface-1))"></div>
+                <div style="text-align:center;padding:var(--gap-lg) var(--gap)">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-tertiary)" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <h4 style="font-family:var(--font-heading);font-size:var(--font-size-xl);font-weight:var(--font-weight-bold);margin:var(--space-md) 0 var(--space-sm)">{{t "Upgrade to premium for full access"}}</h4>
+                    <p style="font-size:var(--font-size-sm);color:var(--color-text-secondary);margin-bottom:var(--gap)">{{t "Your current plan does not include access to this research. Upgrade to unlock."}}</p>
+                    <span class="btn btn-primary">{{t "Upgrade"}}</span>
+                </div>
+            </div>
+        </section>
+
+        {{!-- D7: Member Account States --}}
+        <section id="member-account-states">
+            <h3>{{t "Member Account States"}}</h3>
+            <div class="showcase-grid-2">
+                <div class="showcase-card">
+                    <p class="showcase-label">{{t "Logged Out"}}</p>
+                    <div style="display:flex;gap:var(--space-sm);margin-top:var(--space-md)">
+                        <span class="btn btn-ghost" style="font-size:var(--font-size-xs);padding:6px 14px;min-height:36px">{{t "Sign in"}}</span>
+                        <span class="btn btn-primary" style="font-size:var(--font-size-xs);padding:6px 14px;min-height:36px">{{t "Subscribe"}}</span>
+                    </div>
+                </div>
+                <div class="showcase-card">
+                    <p class="showcase-label">{{t "Logged In (Free)"}}</p>
+                    <div style="display:flex;gap:var(--space-sm);margin-top:var(--space-md)">
+                        <span class="btn btn-ghost" style="font-size:var(--font-size-xs);padding:6px 14px;min-height:36px">{{t "Your account"}}</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {{!-- D8: Portal Trigger Links --}}
+        <section id="portal-trigger-links">
+            <h3>{{t "Portal Trigger Links"}}</h3>
+            <div class="showcase-card">
+                <div style="display:flex;flex-direction:column;gap:var(--space-sm)">
+                    <a data-portal="signin">{{t "Sign in"}} <code style="font-size:var(--font-size-xs)">data-portal="signin"</code></a>
+                    <a data-portal="signup">{{t "Sign up"}} <code style="font-size:var(--font-size-xs)">data-portal="signup"</code></a>
+                    <a data-portal="signup/free">{{t "Free"}} <code style="font-size:var(--font-size-xs)">data-portal="signup/free"</code></a>
+                    <a data-portal="account">{{t "Your account"}} <code style="font-size:var(--font-size-xs)">data-portal="account"</code></a>
+                    <a data-portal="account/profile">{{t "Your account"}} (profile) <code style="font-size:var(--font-size-xs)">data-portal="account/profile"</code></a>
+                    <a data-portal="signout">{{t "Sign out"}} <code style="font-size:var(--font-size-xs)">data-portal="signout"</code></a>
+                    <a data-portal="recommendations">{{t "Recommendations"}} <code style="font-size:var(--font-size-xs)">data-portal="recommendations"</code></a>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    {{!-- ================================================================
+         MODULE E: Custom Interactions
+         ================================================================ --}}
+
+    <section id="custom-interactions" class="showcase-section">
+        <h2>{{t "Custom Interactions"}}</h2>
+        <p>{{t "Theme-specific JavaScript-driven components and interactive features."}}</p>
+
+        {{!-- E1: Table of Contents --}}
+        <section id="table-of-contents">
+            <h3>{{t "Table of Contents"}}</h3>
+            <p class="showcase-label">{{t "Visual Demo"}}</p>
+            <div class="showcase-toc-demo">
+                <div class="showcase-toc-content">{{t "Post content area"}}</div>
+                <div class="showcase-toc-sidebar">
+                    <span class="post-toc-label">{{t "In this article"}}</span>
+                    <a class="post-toc-link is-active" href="#" data-level="2">Market Overview</a>
+                    <a class="post-toc-link" href="#" data-level="3">Key Indicators</a>
+                    <a class="post-toc-link" href="#" data-level="3">Risk Assessment</a>
+                    <a class="post-toc-link" href="#" data-level="2">Investment Thesis</a>
+                    <a class="post-toc-link" href="#" data-level="3">Entry Points</a>
+                    <a class="post-toc-link" href="#" data-level="2">Conclusion</a>
+                </div>
+            </div>
+            <p style="font-size:var(--font-size-sm);color:var(--color-text-secondary);margin-top:var(--space-md)">{{t "The TOC sidebar appears alongside long-form content. It scans h2/h3 headings and builds a navigable list with scroll-spy highlighting."}}</p>
+        </section>
+
+        {{!-- E2: Scroll Reveal --}}
+        <section id="scroll-reveal">
+            <h3>{{t "Scroll Reveal"}}</h3>
+            <p style="font-size:var(--font-size-sm);color:var(--color-text-secondary);margin-bottom:var(--gap)">{{t "Elements with class"}} <code>.reveal-on-scroll</code> {{t "fade in when they enter the viewport. Uses IntersectionObserver with threshold 0.1."}}</p>
+            <div class="showcase-grid-2">
+                <div class="showcase-card" style="opacity:0.3">
+                    <p class="showcase-label">{{t "Before (hidden)"}}</p>
+                    <p style="font-size:var(--font-size-sm);color:var(--color-text-tertiary)">opacity: 0; transform: translateY(20px);</p>
+                </div>
+                <div class="showcase-card">
+                    <p class="showcase-label">{{t "After (visible)"}}</p>
+                    <p style="font-size:var(--font-size-sm);color:var(--color-text-tertiary)">opacity: 1; transform: translateY(0);</p>
+                </div>
+            </div>
+        </section>
+
+        {{!-- E3: Share Links --}}
+        <section id="share-links">
+            <h3>{{t "Share Links"}}</h3>
+            <div class="post-share">
+                <a class="post-share-button" href="#" aria-label="Share on Twitter">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a class="post-share-button" href="#" aria-label="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
+                <button class="post-share-button" data-copy-link aria-label="{{t "Copy link"}}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                </button>
+            </div>
+        </section>
+
+        {{!-- E4: Carousel (placeholder) --}}
+        <section id="carousel">
+            <h3>{{t "Carousel"}}</h3>
+            <div style="display:flex;gap:var(--gap);overflow-x:auto;padding-bottom:var(--space-md);-webkit-overflow-scrolling:touch">
+                <div style="min-width:280px;background:var(--color-surface-1);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--gap);flex-shrink:0">
+                    <div style="aspect-ratio:16/9;background:var(--color-surface-2);border-radius:var(--radius-sm);margin-bottom:var(--space-md)"></div>
+                    <h4 style="font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold)">{{t "Market data visualization"}}</h4>
+                </div>
+                <div style="min-width:280px;background:var(--color-surface-1);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--gap);flex-shrink:0">
+                    <div style="aspect-ratio:16/9;background:var(--color-surface-2);border-radius:var(--radius-sm);margin-bottom:var(--space-md)"></div>
+                    <h4 style="font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold)">{{t "Financial chart analysis"}}</h4>
+                </div>
+                <div style="min-width:280px;background:var(--color-surface-1);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--gap);flex-shrink:0">
+                    <div style="aspect-ratio:16/9;background:var(--color-surface-2);border-radius:var(--radius-sm);margin-bottom:var(--space-md)"></div>
+                    <h4 style="font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold)">{{t "Global market overview"}}</h4>
+                </div>
+            </div>
+        </section>
+
+        {{!-- E5: Pagination --}}
+        <section id="pagination">
+            <h3>{{t "Pagination"}}</h3>
+            <nav class="pagination" style="justify-content:flex-start">
+                <a href="#">{{t "Newer Posts"}}</a>
+                <span class="page-number">{{t "Page 2 of 5"}}</span>
+                <a href="#">{{t "Older Posts"}}</a>
+            </nav>
+        </section>
+
+        {{!-- E6: Page Templates --}}
+        <section id="page-templates">
+            <h3>{{t "Page Templates"}}</h3>
+            <p class="showcase-label">{{t "Page Template Previews"}}</p>
+            <div class="showcase-grid-2">
+                <div class="showcase-card">
+                    <h4 style="font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-xs)">{{t "Sign In Page"}}</h4>
+                    <p style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">{{t "Magic link email authentication form."}}</p>
+                </div>
+                <div class="showcase-card">
+                    <h4 style="font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-xs)">{{t "Sign Up Page"}}</h4>
+                    <p style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">{{t "Registration with newsletter subscription options."}}</p>
+                </div>
+                <div class="showcase-card">
+                    <h4 style="font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-xs)">{{t "Account Page"}}</h4>
+                    <p style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">{{t "Member dashboard with subscription and tier management."}}</p>
+                </div>
+                <div class="showcase-card">
+                    <h4 style="font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-xs)">{{t "Tag Archive"}}</h4>
+                    <p style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">{{t "Posts filtered by tag with description header."}}</p>
+                </div>
+                <div class="showcase-card">
+                    <h4 style="font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-xs)">{{t "Author Archive"}}</h4>
+                    <p style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">{{t "Author profile with bio and post grid."}}</p>
+                </div>
+                <div class="showcase-card">
+                    <h4 style="font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-xs)">{{t "404 Error Page"}}</h4>
+                    <p style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">{{t "Custom page not found with search and recent posts."}}</p>
+                </div>
+            </div>
+        </section>
+    </section>
+
+</div>

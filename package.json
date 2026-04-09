@@ -1,0 +1,91 @@
+{
+  "name": "ledger",
+  "description": "A dark-mode Ghost theme for finance newsletters with Bloomberg-inspired aesthetics, data table styling, and tiered membership gates",
+  "version": "1.0.0",
+  "engines": {
+    "ghost": ">=5.0.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ghost-theme",
+    "finance",
+    "newsletter",
+    "dark-mode",
+    "membership",
+    "investing",
+    "data",
+    "bloomberg",
+    "responsive"
+  ],
+  "author": {
+    "name": "KONTEMI",
+    "email": "hello@kontemi.com",
+    "url": "https://www.kontemi.com"
+  },
+  "screenshots": {
+    "desktop": "assets/screenshots/desktop.jpg",
+    "mobile": "assets/screenshots/mobile.jpg"
+  },
+  "config": {
+    "posts_per_page": 12,
+    "image_sizes": {
+      "s": {
+        "width": 300
+      },
+      "m": {
+        "width": 600
+      },
+      "l": {
+        "width": 1200
+      },
+      "xl": {
+        "width": 1600
+      }
+    },
+    "card_assets": true,
+    "custom_template": [
+      {
+        "name": "Components",
+        "for": "page",
+        "slug": "custom-components"
+      }
+    ],
+    "custom": {
+      "show_featured_hero": {
+        "type": "boolean",
+        "default": true,
+        "description": "Show featured research hero on homepage"
+      },
+      "newsletter_cta_text": {
+        "type": "text",
+        "default": "Get Our Research Delivered Weekly",
+        "description": "Newsletter CTA headline text"
+      },
+      "disclosure_text": {
+        "type": "text",
+        "default": "The information provided is for educational and informational purposes only and does not constitute financial advice. Past performance is not indicative of future results.",
+        "description": "Legal disclosure text shown in footer"
+      },
+      "track_record_years": {
+        "type": "text",
+        "default": "10+",
+        "description": "Author track record: years of experience"
+      },
+      "track_record_reports": {
+        "type": "text",
+        "default": "500+",
+        "description": "Author track record: reports published"
+      },
+      "track_record_accuracy": {
+        "type": "text",
+        "default": "87%",
+        "description": "Author track record: prediction accuracy"
+      },
+      "track_record_subscribers": {
+        "type": "text",
+        "default": "2.4K",
+        "description": "Author track record: subscriber count"
+      }
+    }
+  }
+}

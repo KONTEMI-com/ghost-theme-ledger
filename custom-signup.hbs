@@ -1,0 +1,78 @@
+{{!< default}}
+
+<div class="pricing-page container">
+
+    {{!-- Sign Up Form --}}
+    <div class="auth-page" style="max-width:480px;padding-top:var(--space-3xl)">
+        <h1 class="auth-title">{{t "Create your free account"}}</h1>
+        <p class="auth-description">{{t "Get access to free research, newsletters, and more."}}</p>
+
+        <form class="auth-form" data-members-form="signup">
+            <div class="auth-form-group">
+                <label class="auth-label" for="signup-name">{{t "Name"}}</label>
+                <input class="auth-input" id="signup-name" type="text" data-members-name placeholder="{{t "Your name"}}" autocomplete="name">
+            </div>
+            <div class="auth-form-group">
+                <label class="auth-label" for="signup-email">{{t "Email"}}</label>
+                <input class="auth-input" id="signup-email" type="email" data-members-email placeholder="{{t "you@example.com"}}" required autocomplete="email">
+            </div>
+            <div data-members-error class="auth-error"></div>
+            <button class="auth-button" type="submit">{{t "Create account"}}</button>
+        </form>
+
+        <div class="auth-success">
+            <div class="auth-success-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,7 12,13 2,7"/></svg>
+            </div>
+            <h2 class="auth-success-title">{{t "Now check your email!"}}</h2>
+            <p class="auth-success-description">{{t "A sign in link has been sent to your email address. Follow the link to complete your sign up."}}</p>
+        </div>
+
+        <p class="auth-alternate">{{t "Already have an account?"}} <a href="/signin/">{{t "Sign in"}}</a></p>
+    </div>
+
+    {{!-- Pricing Section --}}
+    <div class="pricing-header">
+        <h2 class="pricing-title" style="font-size:var(--font-size-3xl)">{{t "Choose your plan"}}</h2>
+
+        <div class="pricing-toggle">
+            <button class="pricing-toggle-button is-active" data-period="monthly">{{t "Monthly"}}</button>
+            <button class="pricing-toggle-button" data-period="yearly">{{t "Yearly"}}</button>
+        </div>
+    </div>
+
+    <div class="pricing-grid">
+        {{!-- Free Tier --}}
+        <div class="pricing-card">
+            <h3 class="pricing-card-name">{{t "Free"}}</h3>
+            <div class="pricing-card-price">$0 <span class="pricing-card-period">{{t "per month"}}</span></div>
+            <ul class="pricing-card-benefits">
+                <li>{{t "All free articles"}}</li>
+                <li>{{t "Weekly newsletter"}}</li>
+            </ul>
+            <a class="pricing-card-cta pricing-card-cta-secondary" data-portal="signup/free">{{t "Get Started"}}</a>
+        </div>
+
+        {{!-- Paid Tiers from Ghost --}}
+        {{#get "tiers" filter="type:paid+active:true" include="monthly_price,yearly_price,benefits" as |tiers|}}
+            {{#foreach tiers}}
+                <div class="pricing-card pricing-card-premium">
+                    <span class="pricing-card-badge">{{t "Most Popular"}}</span>
+                    <h3 class="pricing-card-name">{{name}}</h3>
+                    <div class="pricing-card-price">
+                        <span data-monthly-price>${{price monthly_price currency=currency}}</span>
+                        <span data-yearly-price style="display:none">${{price yearly_price currency=currency}}</span>
+                        <span class="pricing-card-period" data-price-period data-monthly-label="{{t "per month"}}" data-yearly-label="{{t "per year"}}">{{t "per month"}}</span>
+                    </div>
+                    <ul class="pricing-card-benefits">
+                        {{#foreach benefits as |benefit|}}
+                            <li>{{this}}</li>
+                        {{/foreach}}
+                    </ul>
+                    <a class="pricing-card-cta pricing-card-cta-primary" data-portal="signup/{{slug}}">{{t "Subscribe Now"}}</a>
+                </div>
+            {{/foreach}}
+        {{/get}}
+    </div>
+
+</div>
