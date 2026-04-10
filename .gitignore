@@ -3,4 +3,5 @@ docs/
 src/
 .env
 .env.*
+!.env.example
 package-lock.json

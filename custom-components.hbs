@@ -27,19 +27,19 @@
         <section id="color-tokens">
             <h3>{{t "Color Tokens"}}</h3>
             <div class="showcase-colors">
-                <div class="showcase-color" style="background: var(--color-bg);"><span>--color-bg</span></div>
-                <div class="showcase-color" style="background: var(--color-surface-1);"><span>--color-surface-1</span></div>
-                <div class="showcase-color" style="background: var(--color-surface-2);"><span>--color-surface-2</span></div>
-                <div class="showcase-color" style="background: var(--color-surface-3);"><span>--color-surface-3</span></div>
-                <div class="showcase-color" style="background: var(--color-text-primary); color: var(--color-bg);"><span>--color-text-primary</span></div>
-                <div class="showcase-color" style="background: var(--color-text-secondary); color: var(--color-bg);"><span>--color-text-secondary</span></div>
-                <div class="showcase-color" style="background: var(--color-text-tertiary); color: var(--color-bg);"><span>--color-text-tertiary</span></div>
-                <div class="showcase-color" style="background: var(--color-accent-solid);"><span>--color-accent-solid</span></div>
-                <div class="showcase-color" style="background: var(--color-accent-hover);"><span>--color-accent-hover</span></div>
-                <div class="showcase-color" style="background: var(--color-ticker-up); color: var(--color-bg);"><span>--color-ticker-up</span></div>
-                <div class="showcase-color" style="background: var(--color-ticker-down); color: var(--color-bg);"><span>--color-ticker-down</span></div>
-                <div class="showcase-color" style="background: var(--color-warning); color: var(--color-bg);"><span>--color-warning</span></div>
-                <div class="showcase-color" style="background: var(--color-premium-gold); color: var(--color-bg);"><span>--color-premium-gold</span></div>
+                <div class="showcase-color" style="background: var(--color-bg);"><span>--color-bg</span><small>#0B1120</small></div>
+                <div class="showcase-color" style="background: var(--color-surface-1);"><span>--color-surface-1</span><small>#111827</small></div>
+                <div class="showcase-color" style="background: var(--color-surface-2);"><span>--color-surface-2</span><small>#1A2332</small></div>
+                <div class="showcase-color" style="background: var(--color-surface-3);"><span>--color-surface-3</span><small>#232D3F</small></div>
+                <div class="showcase-color" style="background: var(--color-text-primary); color: var(--color-bg);"><span>--color-text-primary</span><small>#E8ECF1</small></div>
+                <div class="showcase-color" style="background: var(--color-text-secondary); color: var(--color-bg);"><span>--color-text-secondary</span><small>#8B95A5</small></div>
+                <div class="showcase-color" style="background: var(--color-text-tertiary); color: var(--color-bg);"><span>--color-text-tertiary</span><small>#7B8698</small></div>
+                <div class="showcase-color" style="background: var(--color-accent-solid);"><span>--color-accent-solid</span><small>#3B82F6</small></div>
+                <div class="showcase-color" style="background: var(--color-accent-hover);"><span>--color-accent-hover</span><small>#60A5FA</small></div>
+                <div class="showcase-color" style="background: var(--color-ticker-up); color: var(--color-bg);"><span>--color-ticker-up</span><small>#4ADE80</small></div>
+                <div class="showcase-color" style="background: var(--color-ticker-down); color: var(--color-bg);"><span>--color-ticker-down</span><small>#F87171</small></div>
+                <div class="showcase-color" style="background: var(--color-warning); color: var(--color-bg);"><span>--color-warning</span><small>#FBBF24</small></div>
+                <div class="showcase-color" style="background: var(--color-premium-gold); color: var(--color-bg);"><span>--color-premium-gold</span><small>#F59E0B</small></div>
             </div>
         </section>
 
@@ -194,7 +194,7 @@
         {{!-- B1: Post Cards --}}
         <section id="post-cards">
             <h3>{{t "Post Cards"}}</h3>
-            {{#get "posts" limit="3" include="tags,authors" as |items|}}
+            {{#get "posts" filter="featured:false" limit="3" include="tags,authors" as |items|}}
                 {{#if items}}
                     <div class="post-grid">
                         {{#foreach items}}
@@ -245,31 +245,31 @@
                         <tr>
                             <td style="font-weight:var(--font-weight-semibold)">AAPL</td>
                             <td>$198.45</td>
-                            <td class="value-up">+2.34%</td>
+                            <td style="color:var(--color-ticker-up)">+2.34%</td>
                             <td>48.2M</td>
                         </tr>
                         <tr>
                             <td style="font-weight:var(--font-weight-semibold)">MSFT</td>
                             <td>$412.78</td>
-                            <td class="value-down">-0.87%</td>
+                            <td style="color:var(--color-ticker-down)">-0.87%</td>
                             <td>22.1M</td>
                         </tr>
                         <tr>
                             <td style="font-weight:var(--font-weight-semibold)">GOOGL</td>
                             <td>$175.23</td>
-                            <td class="value-up">+1.45%</td>
+                            <td style="color:var(--color-ticker-up)">+1.45%</td>
                             <td>31.5M</td>
                         </tr>
                         <tr>
                             <td style="font-weight:var(--font-weight-semibold)">AMZN</td>
                             <td>$187.92</td>
-                            <td class="value-down">-1.23%</td>
+                            <td style="color:var(--color-ticker-down)">-1.23%</td>
                             <td>55.8M</td>
                         </tr>
                         <tr>
                             <td style="font-weight:var(--font-weight-semibold)">NVDA</td>
                             <td>$892.15</td>
-                            <td class="value-up">+4.56%</td>
+                            <td style="color:var(--color-ticker-up)">+4.56%</td>
                             <td>62.3M</td>
                         </tr>
                     </tbody>
@@ -345,9 +345,19 @@
             <section id="image-cards">
                 <h3>{{t "Image Cards"}}</h3>
 
+                <figure class="kg-card kg-image-card kg-card-hascaption">
+                    <img class="kg-image" src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&h=500&fit=crop" alt="{{t "Regular image — trading dashboard"}}" loading="lazy" width="800" height="500">
+                    <figcaption>{{t "Regular image — standard content width"}}</figcaption>
+                </figure>
+
                 <figure class="kg-card kg-image-card kg-width-wide kg-card-hascaption">
                     <img class="kg-image" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&h=675&fit=crop" alt="{{t "Wide image with caption — market data visualization"}}" loading="lazy" width="1200" height="675">
                     <figcaption>{{t "Wide image with caption — market data visualization"}}</figcaption>
+                </figure>
+
+                <figure class="kg-card kg-image-card kg-width-full kg-card-hascaption">
+                    <img class="kg-image" src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=2000&h=600&fit=crop" alt="{{t "Full-bleed image — panoramic chart view"}}" loading="lazy" width="2000" height="600">
+                    <figcaption>{{t "Full-bleed image — extends beyond content column"}}</figcaption>
                 </figure>
             </section>
 
@@ -357,9 +367,13 @@
                 <figure class="kg-card kg-gallery-card kg-width-wide">
                     <div class="kg-gallery-container">
                         <div class="kg-gallery-row">
-                            <div class="kg-gallery-image"><img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=600&h=400&fit=crop" alt="{{t "Market data visualization"}}" loading="lazy"></div>
-                            <div class="kg-gallery-image"><img src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=600&h=400&fit=crop" alt="{{t "Financial chart analysis"}}" loading="lazy"></div>
-                            <div class="kg-gallery-image"><img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=600&h=400&fit=crop" alt="{{t "Global market overview"}}" loading="lazy"></div>
+                            <div class="kg-gallery-image"><img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=600&h=400&fit=crop" alt="{{t "Market chart"}}" loading="lazy"></div>
+                            <div class="kg-gallery-image"><img src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=600&h=400&fit=crop" alt="{{t "Financial analysis"}}" loading="lazy"></div>
+                            <div class="kg-gallery-image"><img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=600&h=400&fit=crop" alt="{{t "Global markets"}}" loading="lazy"></div>
+                        </div>
+                        <div class="kg-gallery-row">
+                            <div class="kg-gallery-image"><img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600&h=400&fit=crop" alt="{{t "Trading desk"}}" loading="lazy"></div>
+                            <div class="kg-gallery-image"><img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&h=400&fit=crop" alt="{{t "Data analytics"}}" loading="lazy"></div>
                         </div>
                     </div>
                 </figure>
@@ -369,8 +383,8 @@
             <section id="embed-cards">
                 <h3>{{t "Embed Cards"}}</h3>
                 <figure class="kg-card kg-embed-card">
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="{{t "YouTube embed — responsive video player"}}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" style="width:100%;aspect-ratio:16/9;height:auto;border-radius:var(--radius-md)"></iframe>
-                    <figcaption>{{t "YouTube embed — responsive video player"}}</figcaption>
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/PHe0bXAIuk0" title="{{t "YouTube embed — How The Economic Machine Works (Ray Dalio)"}}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" style="width:100%;aspect-ratio:16/9;height:auto;border-radius:var(--radius-md)"></iframe>
+                    <figcaption>{{t "YouTube embed — How The Economic Machine Works (Ray Dalio)"}}</figcaption>
                 </figure>
 
                 <figure class="kg-card kg-embed-card" style="margin-top:var(--gap-lg)">
@@ -403,25 +417,25 @@
             {{!-- C5: Callout Cards --}}
             <section id="callout-cards">
                 <h3>{{t "Callout Cards"}}</h3>
-                <div class="kg-card kg-callout-card kg-callout-card-blue"><div class="kg-callout-emoji">💡</div><div class="kg-callout-text">{{t "Tip: Use CSS custom properties for consistent theming."}}</div></div>
-                <div class="kg-card kg-callout-card kg-callout-card-red" style="margin-top:var(--gap-sm)"><div class="kg-callout-emoji">⚠️</div><div class="kg-callout-text">{{t "Warning: This content requires a paid membership."}}</div></div>
-                <div class="kg-card kg-callout-card kg-callout-card-green" style="margin-top:var(--gap-sm)"><div class="kg-callout-emoji">✅</div><div class="kg-callout-text">{{t "Success: Your subscription has been activated."}}</div></div>
-                <div class="kg-card kg-callout-card kg-callout-card-yellow" style="margin-top:var(--gap-sm)"><div class="kg-callout-emoji">📝</div><div class="kg-callout-text">{{t "Note: This article was updated to reflect the latest data."}}</div></div>
-                <div class="kg-card kg-callout-card kg-callout-card-grey" style="margin-top:var(--gap-sm)"><div class="kg-callout-emoji">📎</div><div class="kg-callout-text">{{t "Reference: See the methodology section for data sources."}}</div></div>
+                <div class="kg-card kg-callout-card kg-callout-card-blue"><div class="kg-callout-emoji"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div><div class="kg-callout-text"><strong>Tip:</strong> {{t "Use CSS custom properties for consistent theming."}}</div></div>
+                <div class="kg-card kg-callout-card kg-callout-card-red" style="margin-top:var(--gap-sm)"><div class="kg-callout-emoji"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="kg-callout-text"><strong>Warning:</strong> {{t "This content requires a paid membership."}}</div></div>
+                <div class="kg-card kg-callout-card kg-callout-card-green" style="margin-top:var(--gap-sm)"><div class="kg-callout-emoji"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="kg-callout-text"><strong>Success:</strong> {{t "Your subscription has been activated."}}</div></div>
+                <div class="kg-card kg-callout-card kg-callout-card-yellow" style="margin-top:var(--gap-sm)"><div class="kg-callout-emoji"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div><div class="kg-callout-text"><strong>Note:</strong> {{t "This article was updated to reflect the latest data."}}</div></div>
+                <div class="kg-card kg-callout-card kg-callout-card-grey" style="margin-top:var(--gap-sm)"><div class="kg-callout-emoji"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></div><div class="kg-callout-text"><strong>Reference:</strong> {{t "See the methodology section for data sources."}}</div></div>
             </section>
 
             {{!-- C6: Toggle Cards --}}
             <section id="toggle-cards">
                 <h3>{{t "Toggle Cards"}}</h3>
                 <div class="kg-card kg-toggle-card" data-kg-toggle-state="close">
-                    <div class="kg-toggle-heading">
+                    <div class="kg-toggle-heading" onclick="var card=this.parentElement;card.setAttribute('data-kg-toggle-state',card.getAttribute('data-kg-toggle-state')==='close'?'open':'close')" style="cursor:pointer">
                         <h4 class="kg-toggle-heading-text">{{t "What data sources does Ledger support?"}}</h4>
                         <button class="kg-toggle-card-icon" aria-label="Expand"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 4v16m8-8H4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
                     </div>
                     <div class="kg-toggle-content"><p>{{t "Ledger works with any data you include in Ghost posts. Tables with financial data are automatically styled with alternating rows and monospace numbers."}}</p></div>
                 </div>
                 <div class="kg-card kg-toggle-card" data-kg-toggle-state="close" style="margin-top:var(--gap-sm)">
-                    <div class="kg-toggle-heading">
+                    <div class="kg-toggle-heading" onclick="var card=this.parentElement;card.setAttribute('data-kg-toggle-state',card.getAttribute('data-kg-toggle-state')==='close'?'open':'close')" style="cursor:pointer">
                         <h4 class="kg-toggle-heading-text">{{t "How do I customize the accent color?"}}</h4>
                         <button class="kg-toggle-card-icon" aria-label="Expand"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 4v16m8-8H4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
                     </div>
@@ -440,16 +454,23 @@
             {{!-- C8: Header Cards --}}
             <section id="header-cards">
                 <h3>{{t "Header Cards"}}</h3>
-                <div class="kg-card kg-header-card" style="padding:var(--space-3xl);text-align:center;background:var(--color-surface-1);border-radius:var(--radius-lg);min-height:auto">
-                    <h4 class="kg-header-card-heading" style="font-size:var(--font-size-3xl);margin-bottom:var(--space-sm)">{{t "Market Intelligence"}}</h4>
-                    <p class="kg-header-card-subheading">{{t "Data-driven insights for the modern investor."}}</p>
+                <p class="showcase-label">{{t "Plain (surface background)"}}</p>
+                <div class="kg-card kg-header-card" style="padding:var(--space-2xl);text-align:center;background:var(--color-surface-1);border-radius:var(--radius-lg)">
+                    <h4 style="font-family:var(--font-heading);font-size:var(--font-size-2xl);font-weight:var(--font-weight-bold);margin-bottom:var(--space-xs)">{{t "Market Intelligence"}}</h4>
+                    <p style="color:var(--color-text-secondary)">{{t "Data-driven insights for the modern investor."}}</p>
                 </div>
 
-                <div class="kg-card kg-header-card" style="margin-top:var(--gap);padding:var(--space-3xl);text-align:center;background:linear-gradient(135deg, var(--color-surface-2), var(--color-bg));background-image:url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&h=400&fit=crop');background-size:cover;background-position:center;border-radius:var(--radius-lg);position:relative;min-height:auto">
-                    <div style="position:relative;z-index:1;text-shadow:0 2px 8px rgba(0,0,0,0.6)">
-                        <h4 class="kg-header-card-heading" style="font-size:var(--font-size-3xl);margin-bottom:var(--space-sm)">{{t "Deep Analysis"}}</h4>
-                        <p class="kg-header-card-subheading">{{t "Understanding market dynamics through rigorous research"}}</p>
-                    </div>
+                <p class="showcase-label" style="margin-top:var(--gap-lg)">{{t "Accent gradient background"}}</p>
+                <div class="kg-card kg-header-card" style="padding:var(--space-2xl);text-align:center;background:linear-gradient(135deg, #1E40AF 0%, #1E3A5F 50%, #0F172A 100%);border-radius:var(--radius-lg);border:1px solid rgba(59,130,246,0.25)">
+                    <h4 style="font-family:var(--font-heading);font-size:var(--font-size-2xl);font-weight:var(--font-weight-bold);margin-bottom:var(--space-xs);color:#fff">{{t "Weekly Research Brief"}}</h4>
+                    <p style="color:rgba(255,255,255,0.7)">{{t "Premium analysis delivered every Monday morning"}}</p>
+                </div>
+
+                <p class="showcase-label" style="margin-top:var(--gap-lg)">{{t "Background image + CTA button"}}</p>
+                <div class="kg-card kg-header-card" style="padding:var(--space-2xl);text-align:center;background:linear-gradient(rgba(11,17,32,0.6), rgba(11,17,32,0.85)), url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&h=400&fit=crop');background-size:cover;background-position:center;border-radius:var(--radius-lg)">
+                    <h4 style="font-family:var(--font-heading);font-size:var(--font-size-2xl);font-weight:var(--font-weight-bold);margin-bottom:var(--space-xs);color:#fff">{{t "Deep Analysis"}}</h4>
+                    <p style="margin-bottom:var(--gap-sm);color:rgba(255,255,255,0.7)">{{t "Understanding market dynamics through rigorous research"}}</p>
+                    <a href="/signup/" class="btn btn-primary">{{t "Start Reading"}}</a>
                 </div>
             </section>
 
@@ -457,7 +478,7 @@
             <section id="audio-card">
                 <h3>{{t "Audio Card"}}</h3>
                 <p style="font-size:var(--font-size-xs);color:var(--color-text-tertiary);margin-bottom:var(--space-sm)">{{t "Static Mockup"}}</p>
-                <div class="kg-card kg-audio-card" style="padding:var(--gap);border-radius:var(--radius-md)">
+                <div class="kg-card showcase-audio-card" style="padding:var(--gap);border-radius:var(--radius-md);background:var(--color-surface-1)">
                     <div style="display:flex;align-items:center;gap:var(--gap)">
                         <div style="width:60px;height:60px;background:var(--color-surface-2);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0">
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--color-accent-solid)"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -474,10 +495,12 @@
             {{!-- C10: Video Card --}}
             <section id="video-card">
                 <h3>{{t "Video Card"}}</h3>
-                <figure class="kg-card kg-video-card" style="border-radius:var(--radius-md);overflow:hidden">
-                    <div style="aspect-ratio:16/9;background:var(--color-surface-2);display:flex;align-items:center;justify-content:center">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="var(--color-text-tertiary)"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                    </div>
+                <p style="font-size:var(--font-size-xs);color:var(--color-text-tertiary);margin-bottom:var(--space-sm)">{{t "Native video player (static mockup with poster)"}}</p>
+                <figure class="kg-card" style="border-radius:var(--radius-md);overflow:hidden">
+                    <video style="width:100%;aspect-ratio:16/9;background:#000" poster="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&h=675&fit=crop" preload="none" controls>
+                        <source src="" type="video/mp4">
+                    </video>
+                    <figcaption style="font-size:var(--font-size-sm);color:var(--color-text-tertiary);margin-top:var(--space-sm)">{{t "Ghost's native video card with poster image and playback controls"}}</figcaption>
                 </figure>
             </section>
 
@@ -503,13 +526,19 @@
             {{!-- C12: Product Card --}}
             <section id="product-card">
                 <h3>{{t "Product Card"}}</h3>
-                <div class="kg-card kg-product-card" style="padding:var(--gap-lg);border-radius:var(--radius-lg)">
-                    <div class="kg-product-card-container">
-                        <div class="kg-product-card-title-container">
-                            <h4 class="kg-product-card-title">{{t "Market Analysis Toolkit"}}</h4>
+                <div class="showcase-card" style="padding:0;border-radius:var(--radius-lg);max-width:560px;overflow:hidden">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=560&h=280&fit=crop" alt="{{t "Market Analysis Toolkit"}}" loading="lazy" style="width:100%;height:auto;display:block">
+                    <div style="padding:var(--gap-lg)">
+                        <h4 style="font-family:var(--font-heading);font-size:var(--font-size-xl);font-weight:var(--font-weight-bold);margin-bottom:var(--space-xs)">{{t "Market Analysis Toolkit"}}</h4>
+                        <div style="display:flex;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-sm)">
+                            <div style="color:var(--color-warning);font-size:var(--font-size-sm)">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                            <span style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">4.0</span>
                         </div>
-                        <p class="kg-product-card-description">{{t "Professional-grade research templates with data tables, chart placeholders, and disclosure sections. Built for serious financial analysis."}}</p>
-                        <a href="#" class="kg-btn kg-btn-accent" style="margin-top:var(--space-md)">{{t "Learn More"}}</a>
+                        <p style="font-size:var(--font-size-sm);color:var(--color-text-secondary);margin-bottom:var(--gap)">{{t "Professional-grade research templates with data tables, chart placeholders, and disclosure sections. Built for serious financial analysis."}}</p>
+                        <div style="display:flex;align-items:center;justify-content:space-between">
+                            <span style="font-family:var(--font-data);font-size:var(--font-size-xl);font-weight:var(--font-weight-bold)">$49</span>
+                            <a href="#" class="btn btn-primary">{{t "Get Toolkit"}}</a>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -521,8 +550,8 @@
                     <h4 style="font-size:var(--font-size-2xl);font-weight:var(--font-weight-bold);margin-bottom:var(--space-sm)">{{t "Subscribe for Full Access"}}</h4>
                     <p class="kg-signup-card-description" style="margin-bottom:var(--gap)">{{t "Get premium research, weekly analysis, and exclusive data tables."}}</p>
                     <div style="display:flex;gap:var(--space-sm);max-width:400px;margin:0 auto">
-                        <input type="email" placeholder="{{t "you@example.com"}}" style="flex:1;padding:12px 16px;background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:var(--radius-md);color:var(--color-text-primary);font-size:var(--font-size-sm)" disabled>
-                        <button class="kg-btn kg-btn-accent" disabled style="padding:12px 24px">{{t "Subscribe"}}</button>
+                        <input type="email" class="cta-newsletter-input" placeholder="{{t "you@example.com"}}" disabled>
+                        <button class="cta-newsletter-button" disabled>{{t "Subscribe"}}</button>
                     </div>
                 </div>
             </section>
@@ -635,7 +664,7 @@
             <div style="margin-top:var(--gap-lg)">
                 <p class="showcase-label">{{t "Standalone Newsletter Form"}}</p>
                 <p style="font-size:var(--font-size-sm);color:var(--color-text-tertiary);margin-bottom:var(--space-md)">{{t "Minimal form with newsletter targeting."}}</p>
-                <form style="display:flex;gap:var(--space-sm);max-width:480px">
+                <form class="cta-newsletter-form">
                     <input class="cta-newsletter-input" type="email" placeholder="{{t "you@example.com"}}" disabled aria-label="{{t "Email"}}">
                     <button class="cta-newsletter-button" disabled>{{t "Subscribe"}}</button>
                 </form>
@@ -646,26 +675,37 @@
         <section id="pricing-tiers">
             <h3>{{t "Pricing Tiers"}}</h3>
             <div class="pricing-grid" style="max-width:720px">
+                {{!-- Free Tier with live benefits --}}
                 <div class="pricing-card">
                     <h4 class="pricing-card-name">{{t "Free"}}</h4>
                     <div class="pricing-card-price">$0 <span class="pricing-card-period">{{t "per month"}}</span></div>
                     <ul class="pricing-card-benefits">
-                        <li>{{t "All free articles"}}</li>
-                        <li>{{t "Weekly newsletter"}}</li>
+                        {{#get "tiers" filter="type:free" include="benefits" as |tiers|}}
+                            {{#foreach tiers}}
+                                {{#foreach benefits as |benefit|}}
+                                    <li>{{this}}</li>
+                                {{/foreach}}
+                            {{/foreach}}
+                        {{/get}}
                     </ul>
                     <span class="pricing-card-cta pricing-card-cta-secondary">{{t "Get Started"}}</span>
                 </div>
-                <div class="pricing-card pricing-card-premium">
-                    <span class="pricing-card-badge">{{t "Most Popular"}}</span>
-                    <h4 class="pricing-card-name">{{t "Premium"}}</h4>
-                    <div class="pricing-card-price">$12 <span class="pricing-card-period">{{t "per month"}}</span></div>
-                    <ul class="pricing-card-benefits">
-                        <li>{{t "All free content"}}</li>
-                        <li>{{t "Premium research reports"}}</li>
-                        <li>{{t "Exclusive data tables & models"}}</li>
-                    </ul>
-                    <span class="pricing-card-cta pricing-card-cta-primary">{{t "Subscribe Now"}}</span>
-                </div>
+                {{!-- Paid Tiers from Ghost --}}
+                {{#get "tiers" filter="type:paid+active:true" include="monthly_price,yearly_price,benefits" as |tiers|}}
+                    {{#foreach tiers}}
+                        <div class="pricing-card pricing-card-premium">
+                            <span class="pricing-card-badge">{{t "Most Popular"}}</span>
+                            <h4 class="pricing-card-name">{{name}}</h4>
+                            <div class="pricing-card-price">{{price monthly_price currency=currency}} <span class="pricing-card-period">{{t "per month"}}</span></div>
+                            <ul class="pricing-card-benefits">
+                                {{#foreach benefits as |benefit|}}
+                                    <li>{{this}}</li>
+                                {{/foreach}}
+                            </ul>
+                            <span class="pricing-card-cta pricing-card-cta-primary">{{t "Subscribe Now"}}</span>
+                        </div>
+                    {{/foreach}}
+                {{/get}}
             </div>
         </section>
 
@@ -724,15 +764,15 @@
         {{!-- D8: Portal Trigger Links --}}
         <section id="portal-trigger-links">
             <h3>{{t "Portal Trigger Links"}}</h3>
-            <div class="showcase-card">
-                <div style="display:flex;flex-direction:column;gap:var(--space-sm)">
-                    <a data-portal="signin">{{t "Sign in"}} <code style="font-size:var(--font-size-xs)">data-portal="signin"</code></a>
-                    <a data-portal="signup">{{t "Sign up"}} <code style="font-size:var(--font-size-xs)">data-portal="signup"</code></a>
-                    <a data-portal="signup/free">{{t "Free"}} <code style="font-size:var(--font-size-xs)">data-portal="signup/free"</code></a>
-                    <a data-portal="account">{{t "Your account"}} <code style="font-size:var(--font-size-xs)">data-portal="account"</code></a>
-                    <a data-portal="account/profile">{{t "Your account"}} (profile) <code style="font-size:var(--font-size-xs)">data-portal="account/profile"</code></a>
-                    <a data-portal="signout">{{t "Sign out"}} <code style="font-size:var(--font-size-xs)">data-portal="signout"</code></a>
-                    <a data-portal="recommendations">{{t "Recommendations"}} <code style="font-size:var(--font-size-xs)">data-portal="recommendations"</code></a>
+            <div class="showcase-card" style="max-width:560px;overflow:hidden">
+                <div style="display:flex;flex-direction:column;gap:var(--space-md)">
+                    <a data-portal="signin" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:var(--space-sm) var(--gap);background:var(--color-surface-2);border-radius:var(--radius-md);text-decoration:none;color:var(--color-accent-solid)"><span>{{t "Sign in"}}</span><code style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">data-portal="signin"</code></a>
+                    <a data-portal="signup" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:var(--space-sm) var(--gap);background:var(--color-surface-2);border-radius:var(--radius-md);text-decoration:none;color:var(--color-accent-solid)"><span>{{t "Sign up"}}</span><code style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">data-portal="signup"</code></a>
+                    <a data-portal="signup/free" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:var(--space-sm) var(--gap);background:var(--color-surface-2);border-radius:var(--radius-md);text-decoration:none;color:var(--color-accent-solid)"><span>{{t "Free signup"}}</span><code style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">data-portal="signup/free"</code></a>
+                    <a data-portal="account" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:var(--space-sm) var(--gap);background:var(--color-surface-2);border-radius:var(--radius-md);text-decoration:none;color:var(--color-accent-solid)"><span>{{t "Your account"}}</span><code style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">data-portal="account"</code></a>
+                    <a data-portal="account/profile" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:var(--space-sm) var(--gap);background:var(--color-surface-2);border-radius:var(--radius-md);text-decoration:none;color:var(--color-accent-solid)"><span>{{t "Profile settings"}}</span><code style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">data-portal="account/profile"</code></a>
+                    <a data-portal="signout" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:var(--space-sm) var(--gap);background:var(--color-surface-2);border-radius:var(--radius-md);text-decoration:none;color:var(--color-accent-solid)"><span>{{t "Sign out"}}</span><code style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">data-portal="signout"</code></a>
+                    <a data-portal="recommendations" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:var(--space-sm) var(--gap);background:var(--color-surface-2);border-radius:var(--radius-md);text-decoration:none;color:var(--color-accent-solid)"><span>{{t "Recommendations"}}</span><code style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">data-portal="recommendations"</code></a>
                 </div>
             </div>
         </section>
@@ -797,21 +837,33 @@
             </div>
         </section>
 
-        {{!-- E4: Carousel (placeholder) --}}
-        <section id="carousel">
+        {{!-- E4: Carousel --}}
+        <section id="carousel" style="overflow:hidden">
             <h3>{{t "Carousel"}}</h3>
-            <div style="display:flex;gap:var(--gap);overflow-x:auto;padding-bottom:var(--space-md);-webkit-overflow-scrolling:touch">
-                <div style="min-width:280px;background:var(--color-surface-1);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--gap);flex-shrink:0">
-                    <div style="aspect-ratio:16/9;background:var(--color-surface-2);border-radius:var(--radius-sm);margin-bottom:var(--space-md)"></div>
-                    <h4 style="font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold)">{{t "Market data visualization"}}</h4>
-                </div>
-                <div style="min-width:280px;background:var(--color-surface-1);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--gap);flex-shrink:0">
-                    <div style="aspect-ratio:16/9;background:var(--color-surface-2);border-radius:var(--radius-sm);margin-bottom:var(--space-md)"></div>
-                    <h4 style="font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold)">{{t "Financial chart analysis"}}</h4>
-                </div>
-                <div style="min-width:280px;background:var(--color-surface-1);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--gap);flex-shrink:0">
-                    <div style="aspect-ratio:16/9;background:var(--color-surface-2);border-radius:var(--radius-sm);margin-bottom:var(--space-md)"></div>
-                    <h4 style="font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold)">{{t "Global market overview"}}</h4>
+            <div style="position:relative;margin:0 calc(var(--gap) * -1)">
+                <button onclick="this.parentElement.querySelector('.carousel-track').scrollBy({left:-340,behavior:'smooth'})" aria-label="Previous" style="position:absolute;left:8px;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;background:var(--color-surface-1);border:1px solid var(--color-border);color:var(--color-text-primary);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.4)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+                <button onclick="this.parentElement.querySelector('.carousel-track').scrollBy({left:340,behavior:'smooth'})" aria-label="Next" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;background:var(--color-surface-1);border:1px solid var(--color-border);color:var(--color-text-primary);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.4)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+                <div class="carousel-track" style="display:flex;gap:var(--gap);overflow-x:auto;padding:var(--space-sm) var(--gap) var(--space-md);-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x mandatory">
+                    <div style="min-width:280px;flex:0 0 280px;background:var(--color-surface-1);border:1px solid var(--color-border);border-radius:var(--radius-md);overflow:hidden;scroll-snap-align:start">
+                        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=640&h=360&fit=crop" alt="Market charts" loading="lazy" style="width:100%;height:auto;display:block">
+                        <div style="padding:var(--gap)"><h4 style="font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold)">{{t "Market data visualization"}}</h4><p style="font-size:var(--font-size-xs);color:var(--color-text-tertiary);margin-top:var(--space-xs)">{{t "Real-time candlestick charts and indicators"}}</p></div>
+                    </div>
+                    <div style="min-width:280px;flex:0 0 280px;background:var(--color-surface-1);border:1px solid var(--color-border);border-radius:var(--radius-md);overflow:hidden;scroll-snap-align:start">
+                        <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=640&h=360&fit=crop" alt="Financial analysis" loading="lazy" style="width:100%;height:auto;display:block">
+                        <div style="padding:var(--gap)"><h4 style="font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold)">{{t "Technical analysis"}}</h4><p style="font-size:var(--font-size-xs);color:var(--color-text-tertiary);margin-top:var(--space-xs)">{{t "Support, resistance, and trend identification"}}</p></div>
+                    </div>
+                    <div style="min-width:280px;flex:0 0 280px;background:var(--color-surface-1);border:1px solid var(--color-border);border-radius:var(--radius-md);overflow:hidden;scroll-snap-align:start">
+                        <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=640&h=360&fit=crop" alt="Trading desk" loading="lazy" style="width:100%;height:auto;display:block">
+                        <div style="padding:var(--gap)"><h4 style="font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold)">{{t "Multi-screen trading"}}</h4><p style="font-size:var(--font-size-xs);color:var(--color-text-tertiary);margin-top:var(--space-xs)">{{t "Professional trading environment setup"}}</p></div>
+                    </div>
+                    <div style="min-width:280px;flex:0 0 280px;background:var(--color-surface-1);border:1px solid var(--color-border);border-radius:var(--radius-md);overflow:hidden;scroll-snap-align:start">
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=640&h=360&fit=crop" alt="Data dashboard" loading="lazy" style="width:100%;height:auto;display:block">
+                        <div style="padding:var(--gap)"><h4 style="font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold)">{{t "Portfolio dashboard"}}</h4><p style="font-size:var(--font-size-xs);color:var(--color-text-tertiary);margin-top:var(--space-xs)">{{t "Performance tracking and allocation view"}}</p></div>
+                    </div>
+                    <div style="min-width:280px;flex:0 0 280px;background:var(--color-surface-1);border:1px solid var(--color-border);border-radius:var(--radius-md);overflow:hidden;scroll-snap-align:start">
+                        <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=640&h=360&fit=crop" alt="Global markets" loading="lazy" style="width:100%;height:auto;display:block">
+                        <div style="padding:var(--gap)"><h4 style="font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold)">{{t "Global market overview"}}</h4><p style="font-size:var(--font-size-xs);color:var(--color-text-tertiary);margin-top:var(--space-xs)">{{t "Cross-market correlation and sentiment"}}</p></div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -820,9 +872,9 @@
         <section id="pagination">
             <h3>{{t "Pagination"}}</h3>
             <nav class="pagination" style="justify-content:flex-start">
-                <a href="#">{{t "Newer Posts"}}</a>
-                <span class="page-number">{{t "Page 2 of 5"}}</span>
-                <a href="#">{{t "Older Posts"}}</a>
+                <a class="pagination-link pagination-prev" href="#">&larr; {{t "Newer"}}</a>
+                <span class="pagination-info">{{t "Page"}} 2 {{t "of"}} 5</span>
+                <a class="pagination-link pagination-next" href="#">{{t "Older"}} &rarr;</a>
             </nav>
         </section>
 
@@ -831,30 +883,30 @@
             <h3>{{t "Page Templates"}}</h3>
             <p class="showcase-label">{{t "Page Template Previews"}}</p>
             <div class="showcase-grid-2">
-                <div class="showcase-card">
-                    <h4 style="font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-xs)">{{t "Sign In Page"}}</h4>
+                <a href="/signin/" class="showcase-card" style="text-decoration:none;color:inherit;cursor:pointer;transition:border-color 0.2s;display:block">
+                    <h4 style="font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-xs)">{{t "Sign In Page"}} &rarr;</h4>
                     <p style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">{{t "Magic link email authentication form."}}</p>
-                </div>
-                <div class="showcase-card">
-                    <h4 style="font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-xs)">{{t "Sign Up Page"}}</h4>
+                </a>
+                <a href="/signup/" class="showcase-card" style="text-decoration:none;color:inherit;cursor:pointer;transition:border-color 0.2s;display:block">
+                    <h4 style="font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-xs)">{{t "Sign Up Page"}} &rarr;</h4>
                     <p style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">{{t "Registration with newsletter subscription options."}}</p>
-                </div>
-                <div class="showcase-card">
-                    <h4 style="font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-xs)">{{t "Account Page"}}</h4>
+                </a>
+                <a href="/account/" class="showcase-card" style="text-decoration:none;color:inherit;cursor:pointer;transition:border-color 0.2s;display:block">
+                    <h4 style="font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-xs)">{{t "Account Page"}} &rarr;</h4>
                     <p style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">{{t "Member dashboard with subscription and tier management."}}</p>
-                </div>
-                <div class="showcase-card">
-                    <h4 style="font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-xs)">{{t "Tag Archive"}}</h4>
+                </a>
+                <a href="/tag/market-analysis/" class="showcase-card" style="text-decoration:none;color:inherit;cursor:pointer;transition:border-color 0.2s;display:block">
+                    <h4 style="font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-xs)">{{t "Tag Archive"}} &rarr;</h4>
                     <p style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">{{t "Posts filtered by tag with description header."}}</p>
-                </div>
-                <div class="showcase-card">
-                    <h4 style="font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-xs)">{{t "Author Archive"}}</h4>
+                </a>
+                <a href="/author/fn/" class="showcase-card" style="text-decoration:none;color:inherit;cursor:pointer;transition:border-color 0.2s;display:block">
+                    <h4 style="font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-xs)">{{t "Author Archive"}} &rarr;</h4>
                     <p style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">{{t "Author profile with bio and post grid."}}</p>
-                </div>
-                <div class="showcase-card">
-                    <h4 style="font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-xs)">{{t "404 Error Page"}}</h4>
+                </a>
+                <a href="/404-test-page-that-does-not-exist/" class="showcase-card" style="text-decoration:none;color:inherit;cursor:pointer;transition:border-color 0.2s;display:block">
+                    <h4 style="font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin-bottom:var(--space-xs)">{{t "404 Error Page"}} &rarr;</h4>
                     <p style="font-size:var(--font-size-xs);color:var(--color-text-tertiary)">{{t "Custom page not found with search and recent posts."}}</p>
-                </div>
+                </a>
             </div>
         </section>
     </section>

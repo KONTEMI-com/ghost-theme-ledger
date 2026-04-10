@@ -60,8 +60,8 @@
                     <span class="pricing-card-badge">{{t "Most Popular"}}</span>
                     <h3 class="pricing-card-name">{{name}}</h3>
                     <div class="pricing-card-price">
-                        <span data-monthly-price>${{price monthly_price currency=currency}}</span>
-                        <span data-yearly-price style="display:none">${{price yearly_price currency=currency}}</span>
+                        <span data-monthly-price>{{price monthly_price currency=currency}}</span>
+                        <span data-yearly-price style="display:none">{{price yearly_price currency=currency}}</span>
                         <span class="pricing-card-period" data-price-period data-monthly-label="{{t "per month"}}" data-yearly-label="{{t "per year"}}">{{t "per month"}}</span>
                     </div>
                     <ul class="pricing-card-benefits">

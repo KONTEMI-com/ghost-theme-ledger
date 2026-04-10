@@ -1,5 +1,6 @@
 {{!< default}}
 
+{{#author}}
 <header class="archive-header container">
     <div class="author-header">
         {{#if profile_image}}
@@ -33,6 +34,7 @@
         </div>
     </div>
 </header>
+{{/author}}
 
 <section class="archive-content container">
     <div class="post-grid">
@@ -43,13 +45,27 @@
 </section>
 
 {{#if pagination.pages}}
-    <nav class="pagination container" aria-label="{{t "Pagination"}}">
-        {{#if pagination.prev}}
-            <a href="{{page_url pagination.prev}}">{{t "Newer Posts"}}</a>
-        {{/if}}
-        <span class="page-number">{{t "Page {page} of {pages}" page=pagination.page pages=pagination.pages}}</span>
-        {{#if pagination.next}}
-            <a href="{{page_url pagination.next}}">{{t "Older Posts"}}</a>
-        {{/if}}
-    </nav>
+    {{#if (match pagination.pages ">" 1)}}
+        <nav class="pagination container" aria-label="{{t "Pagination"}}">
+            {{#if pagination.prev}}
+                <a class="pagination-link pagination-prev" href="{{page_url pagination.prev}}" aria-label="{{t "Previous page"}}">
+                    &larr; {{t "Newer"}}
+                </a>
+            {{else}}
+                <span class="pagination-link pagination-prev is-disabled">&larr; {{t "Newer"}}</span>
+            {{/if}}
+
+            <span class="pagination-info">
+                {{t "Page"}} {{pagination.page}} {{t "of"}} {{pagination.pages}}
+            </span>
+
+            {{#if pagination.next}}
+                <a class="pagination-link pagination-next" href="{{page_url pagination.next}}" aria-label="{{t "Next page"}}">
+                    {{t "Older"}} &rarr;
+                </a>
+            {{else}}
+                <span class="pagination-link pagination-next is-disabled">{{t "Older"}} &rarr;</span>
+            {{/if}}
+        </nav>
+    {{/if}}
 {{/if}}

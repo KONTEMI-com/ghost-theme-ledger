@@ -1,4 +1,6 @@
 routes:
+  /:
+    template: home
   /signup/:
     template: custom-signup
   /signin/:
@@ -9,7 +11,7 @@ routes:
     template: custom-components
 
 collections:
-  /:
+  /articles/:
     permalink: /{slug}/
     template: index
 

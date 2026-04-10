@@ -65,24 +65,31 @@
         .gh-content .kg-file-card-metadata {
             color: #8B95A5 !important;
         }
-        .gh-content .kg-product-card {
+        .gh-content .kg-product-card,
+        .kg-product-card,
+        .kg-product-card-container {
             background: #111827 !important;
             border-color: rgba(255,255,255,0.06) !important;
         }
-        .gh-content .kg-product-card-title {
+        .gh-content .kg-product-card-title,
+        .kg-product-card-title {
             color: #E8ECF1 !important;
         }
-        .gh-content .kg-product-card-description {
+        .gh-content .kg-product-card-description,
+        .kg-product-card-description {
             color: #8B95A5 !important;
         }
         .gh-content .kg-header-card {
-            background: #0B1120 !important;
+            background: #0B1120;
         }
         .gh-content .kg-header-card h2,
-        .gh-content .kg-header-card h3 {
+        .gh-content .kg-header-card h3,
+        .gh-content .kg-header-card h4,
+        .gh-content .kg-header-card-heading {
             color: #E8ECF1 !important;
         }
-        .gh-content .kg-header-card p {
+        .gh-content .kg-header-card p,
+        .gh-content .kg-header-card-subheading {
             color: #8B95A5 !important;
         }
         .gh-content .kg-signup-card {
@@ -103,12 +110,16 @@
         .gh-content .kg-audio-title {
             color: #E8ECF1 !important;
         }
-        .gh-content .kg-btn-accent {
-            background-color: #3B82F6 !important;
-            color: #FFFFFF !important;
-        }
         .gh-content .kg-video-card .kg-video-title {
             color: #E8ECF1 !important;
+        }
+        .kg-header-card {
+            min-height: auto !important;
+            padding: 48px !important;
+        }
+        a.btn-primary,
+        .btn-primary {
+            color: #FFFFFF !important;
         }
     </style>
 </head>
@@ -135,8 +146,8 @@
                 {{#if @member}}
                     <a class="site-header-button site-header-button-ghost" href="/account/">{{t "Your account"}}</a>
                 {{else}}
-                    <a class="site-header-button site-header-button-ghost" data-portal="signin">{{t "Sign in"}}</a>
-                    <a class="site-header-button site-header-button-primary" data-portal="signup">{{t "Subscribe"}}</a>
+                    <a class="site-header-button site-header-button-ghost" href="/signin/">{{t "Sign in"}}</a>
+                    <a class="site-header-button site-header-button-primary" href="/signup/">{{t "Subscribe"}}</a>
                 {{/if}}
             </div>
 
@@ -150,15 +161,15 @@
     <div class="mobile-menu" id="mobile-menu">
         <nav class="mobile-menu-nav" aria-label="{{t "Menu"}}">
             {{navigation}}
-            <div class="mobile-menu-actions">
-                {{#if @member}}
-                    <a class="mobile-menu-button" href="/account/">{{t "Your account"}}</a>
-                {{else}}
-                    <a class="mobile-menu-button" data-portal="signin">{{t "Sign in"}}</a>
-                    <a class="mobile-menu-button mobile-menu-button-primary" data-portal="signup">{{t "Subscribe"}}</a>
-                {{/if}}
-            </div>
         </nav>
+        <div class="mobile-menu-actions">
+            {{#if @member}}
+                <a class="mobile-menu-button" href="/account/">{{t "Your account"}}</a>
+            {{else}}
+                <a class="mobile-menu-button" href="/signin/">{{t "Sign in"}}</a>
+                <a class="mobile-menu-button mobile-menu-button-primary" href="/signup/">{{t "Subscribe"}}</a>
+            {{/if}}
+        </div>
     </div>
 
     <main class="site-content" id="main-content">

@@ -356,4 +356,109 @@
         });
     }
 
+    // =========================================================================
+    // Dark theme: force dark backgrounds on Ghost card types
+    // =========================================================================
+    // cards.min.css loads after our styles, so we override via JS
+
+    // Fix header cards: override cards.min.css min-height, padding, and backgrounds
+    document.querySelectorAll('.kg-header-card').forEach(function (el) {
+        el.style.setProperty('min-height', 'auto', 'important');
+        el.style.setProperty('padding', '48px', 'important');
+
+        var inlineBg = el.getAttribute('style') || '';
+        if (inlineBg.indexOf('linear-gradient') !== -1 || inlineBg.indexOf('url(') !== -1) {
+            var match = inlineBg.match(/background:([^;]+)/);
+            if (match) {
+                el.style.setProperty('background', match[1].trim(), 'important');
+            }
+            if (inlineBg.indexOf('background-size') !== -1) {
+                var sizeMatch = inlineBg.match(/background-size:([^;]+)/);
+                if (sizeMatch) el.style.setProperty('background-size', sizeMatch[1].trim(), 'important');
+            }
+            if (inlineBg.indexOf('background-position') !== -1) {
+                var posMatch = inlineBg.match(/background-position:([^;]+)/);
+                if (posMatch) el.style.setProperty('background-position', posMatch[1].trim(), 'important');
+            }
+        }
+    });
+
+    // Fix btn-primary text color (Ghost accent color overrides white text)
+    document.querySelectorAll('.btn-primary').forEach(function (el) {
+        el.style.setProperty('color', '#FFFFFF', 'important');
+    });
+
+    document.querySelectorAll('.kg-product-card-container').forEach(function (el) {
+        el.style.setProperty('background', '#111827', 'important');
+        el.style.setProperty('color', '#E8ECF1', 'important');
+    });
+    document.querySelectorAll('.kg-product-card-title').forEach(function (el) {
+        el.style.setProperty('color', '#E8ECF1', 'important');
+    });
+    document.querySelectorAll('.kg-product-card-description').forEach(function (el) {
+        el.style.setProperty('color', '#8B95A5', 'important');
+    });
+
+    // =========================================================================
+    // Bloomberg-style table cell coloring
+    // =========================================================================
+    // Auto-apply green/red color to table cells containing +/- values
+
+    document.querySelectorAll('.gh-content table td').forEach(function (td) {
+        var text = td.textContent.trim();
+        // Match patterns like +4.2%, -0.3%, +18.4, -42.1, +$24, +8bps, etc.
+        if (/^[+]\d/.test(text) || /^[+]\$/.test(text)) {
+            td.classList.add('td-positive');
+        } else if (/^[-−]\d/.test(text) || /^[-−]\$/.test(text)) {
+            td.classList.add('td-negative');
+        }
+        // Also match text values: "Bullish", "Growing", etc.
+        var lower = text.toLowerCase();
+        if (lower === 'bullish' || lower === 'growing' || lower === 'strong winner') {
+            td.classList.add('td-positive');
+        } else if (lower === 'bearish' || lower === 'moderate loser') {
+            td.classList.add('td-negative');
+        }
+    });
+
+    // =========================================================================
+    // Full-bleed image positioning
+    // =========================================================================
+
+    var ghContent = document.querySelector('.gh-content');
+    if (ghContent) {
+        var setFullBleedOffset = function () {
+            var rect = ghContent.getBoundingClientRect();
+            var offset = -rect.left;
+            ghContent.style.setProperty('--full-bleed-offset', offset + 'px');
+        };
+        setFullBleedOffset();
+        window.addEventListener('resize', function () {
+            requestAnimationFrame(setFullBleedOffset);
+        });
+    }
+
+    // Hide ToC when full-width images are visible
+    // =========================================================================
+
+    var tocSidebarEl = document.getElementById('post-toc');
+    var fullWidthCards = document.querySelectorAll('.kg-width-full, .kg-width-wide');
+
+    if (tocSidebarEl && fullWidthCards.length > 0) {
+        var tocFullWidthObserver = new IntersectionObserver(function (entries) {
+            var anyVisible = entries.some(function (e) { return e.isIntersecting; });
+            if (anyVisible) {
+                tocSidebarEl.style.opacity = '0';
+                tocSidebarEl.style.pointerEvents = 'none';
+            } else {
+                tocSidebarEl.style.opacity = '1';
+                tocSidebarEl.style.pointerEvents = 'auto';
+            }
+        }, { threshold: 0.1 });
+
+        fullWidthCards.forEach(function (card) {
+            tocFullWidthObserver.observe(card);
+        });
+    }
+
 })();

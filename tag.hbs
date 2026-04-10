@@ -1,6 +1,19 @@
 {{!< default}}
 
-<header class="archive-header container">
+{{#tag}}
+<header class="archive-header{{#if feature_image}} has-cover{{/if}} container">
+    {{#if feature_image}}
+        <div class="archive-header-image">
+            <img
+                srcset="{{img_url feature_image size="m"}} 600w,
+                        {{img_url feature_image size="l"}} 1200w"
+                sizes="(max-width: 768px) 100vw, 720px"
+                src="{{img_url feature_image size="l"}}"
+                alt="{{name}}"
+                loading="eager"
+            >
+        </div>
+    {{/if}}
     <h1 class="archive-title">{{name}}</h1>
     {{#if description}}
         <p class="archive-description">{{description}}</p>
@@ -9,6 +22,7 @@
         {{plural ../pagination.total empty=(t "No posts") singular=(t "1 post") plural=(t "% posts")}}
     </p>
 </header>
+{{/tag}}
 
 <section class="archive-content container">
     <div class="post-grid">
@@ -19,13 +33,27 @@
 </section>
 
 {{#if pagination.pages}}
-    <nav class="pagination container" aria-label="{{t "Pagination"}}">
-        {{#if pagination.prev}}
-            <a href="{{page_url pagination.prev}}">{{t "Newer Posts"}}</a>
-        {{/if}}
-        <span class="page-number">{{t "Page {page} of {pages}" page=pagination.page pages=pagination.pages}}</span>
-        {{#if pagination.next}}
-            <a href="{{page_url pagination.next}}">{{t "Older Posts"}}</a>
-        {{/if}}
-    </nav>
+    {{#if (match pagination.pages ">" 1)}}
+        <nav class="pagination container" aria-label="{{t "Pagination"}}">
+            {{#if pagination.prev}}
+                <a class="pagination-link pagination-prev" href="{{page_url pagination.prev}}" aria-label="{{t "Previous page"}}">
+                    &larr; {{t "Newer"}}
+                </a>
+            {{else}}
+                <span class="pagination-link pagination-prev is-disabled">&larr; {{t "Newer"}}</span>
+            {{/if}}
+
+            <span class="pagination-info">
+                {{t "Page"}} {{pagination.page}} {{t "of"}} {{pagination.pages}}
+            </span>
+
+            {{#if pagination.next}}
+                <a class="pagination-link pagination-next" href="{{page_url pagination.next}}" aria-label="{{t "Next page"}}">
+                    {{t "Older"}} &rarr;
+                </a>
+            {{else}}
+                <span class="pagination-link pagination-next is-disabled">{{t "Older"}} &rarr;</span>
+            {{/if}}
+        </nav>
+    {{/if}}
 {{/if}}
