@@ -2,55 +2,26 @@
     'use strict';
 
     // =========================================================================
-    // Mobile Menu
+    // Mobile Menu — shared library
     // =========================================================================
 
-    var menuToggle = document.getElementById('mobile-menu-toggle');
-    var mobileMenu = document.getElementById('mobile-menu');
+    GhostMobileMenu.init({
+        menuSelector: '#mobile-menu',
+        toggleSelector: '#mobile-menu-toggle',
+        openClass: 'is-open',
+        bodyOpenClass: 'menu-open'
+    });
 
-    function closeMobileMenu() {
-        if (!mobileMenu) return;
-        mobileMenu.classList.remove('is-open');
-        if (menuToggle) {
-            menuToggle.classList.remove('is-open');
-            menuToggle.setAttribute('aria-expanded', 'false');
-            menuToggle.setAttribute('aria-label',
-                menuToggle.getAttribute('data-label-open') || 'Menu');
-        }
-        document.body.classList.remove('menu-open');
-    }
+    // =========================================================================
+    // Smart Header — shared library
+    // =========================================================================
 
-    function openMobileMenu() {
-        if (!mobileMenu) return;
-        mobileMenu.classList.add('is-open');
-        if (menuToggle) {
-            menuToggle.classList.add('is-open');
-            menuToggle.setAttribute('aria-expanded', 'true');
-            menuToggle.setAttribute('aria-label',
-                menuToggle.getAttribute('data-label-close') || 'Close menu');
-        }
-        document.body.classList.add('menu-open');
-    }
-
-    if (menuToggle && mobileMenu) {
-        menuToggle.addEventListener('click', function () {
-            if (mobileMenu.classList.contains('is-open')) {
-                closeMobileMenu();
-            } else {
-                openMobileMenu();
-            }
-        });
-
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
-                closeMobileMenu();
-            }
-        });
-
-        mobileMenu.querySelectorAll('a').forEach(function (link) {
-            link.addEventListener('click', closeMobileMenu);
-        });
-    }
+    GhostSmartHeader.init({
+        headerSelector: '#site-header',
+        hiddenClass: 'header-hidden',
+        visibleClass: 'header-visible',
+        threshold: 80
+    });
 
     // =========================================================================
     // Table of Contents (TOC) Sidebar — shared library
@@ -67,7 +38,7 @@
     });
 
     // =========================================================================
-    // Auth Form State Handling
+    // Auth Form State Handling (theme-specific)
     // =========================================================================
 
     var authForms = document.querySelectorAll('[data-members-form]');
@@ -110,166 +81,58 @@
     });
 
     // =========================================================================
-    // Table Scroll Wrapper
+    // Table Scroll Wrapper — shared library
     // =========================================================================
 
-    var tables = document.querySelectorAll('.gh-content table, .post-full-content table');
-    tables.forEach(function (table) {
-        if (!table.parentElement.classList.contains('table-scroll-wrapper')) {
-            var wrapper = document.createElement('div');
-            wrapper.className = 'table-scroll-wrapper';
-            table.parentNode.insertBefore(wrapper, table);
-            wrapper.appendChild(table);
-        }
+    GhostTableWrapper.init({
+        contentSelector: '.gh-content, .post-full-content'
     });
 
     // =========================================================================
-    // Toggle Card Click Handler
+    // Toggle Cards — shared library
     // =========================================================================
 
-    var toggleCards = document.querySelectorAll('.kg-toggle-card');
-    toggleCards.forEach(function (card) {
-        var heading = card.querySelector('.kg-toggle-heading');
-        var content = card.querySelector('.kg-toggle-content');
-        if (heading && content) {
-            heading.addEventListener('click', function () {
-                var expanded = heading.getAttribute('aria-expanded') === 'true';
-                heading.setAttribute('aria-expanded', String(!expanded));
-                content.style.display = expanded ? 'none' : 'block';
-            });
-        }
+    GhostToggleCards.init();
+
+    // =========================================================================
+    // Copy Link — shared library
+    // =========================================================================
+
+    GhostCopyLink.init({
+        buttonSelector: '[data-copy-link]',
+        confirmClass: 'is-copied',
+        confirmDuration: 2000
     });
 
     // =========================================================================
-    // Copy Link Share Button
+    // Back to Top — shared library
     // =========================================================================
 
-    var copyButtons = document.querySelectorAll('[data-copy-link]');
-    copyButtons.forEach(function (button) {
-        button.addEventListener('click', function (e) {
-            e.preventDefault();
-            var url = window.location.href;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(url).then(function () {
-                    showCopyFeedback(button);
-                });
-            } else {
-                var textarea = document.createElement('textarea');
-                textarea.value = url;
-                textarea.style.position = 'fixed';
-                textarea.style.opacity = '0';
-                document.body.appendChild(textarea);
-                textarea.select();
-                document.execCommand('copy');
-                document.body.removeChild(textarea);
-                showCopyFeedback(button);
-            }
-        });
+    GhostBackToTop.init({
+        buttonSelector: '#back-to-top',
+        visibleClass: 'is-visible',
+        threshold: 300
     });
 
-    function showCopyFeedback(button) {
-        var originalTitle = button.getAttribute('aria-label') || '';
-        button.setAttribute('aria-label', 'Copied!');
-        button.classList.add('is-copied');
-        setTimeout(function () {
-            button.setAttribute('aria-label', originalTitle);
-            button.classList.remove('is-copied');
-        }, 2000);
-    }
-
     // =========================================================================
-    // Back to Top Button
+    // Pricing Toggle — shared library
     // =========================================================================
 
-    var backToTop = document.getElementById('back-to-top');
-
-    if (backToTop) {
-        var bttTicking = false;
-
-        function checkBackToTop() {
-            if (!bttTicking) {
-                window.requestAnimationFrame(function () {
-                    if (window.scrollY > 300) {
-                        backToTop.classList.add('is-visible');
-                    } else {
-                        backToTop.classList.remove('is-visible');
-                    }
-                    bttTicking = false;
-                });
-                bttTicking = true;
-            }
-        }
-
-        window.addEventListener('scroll', checkBackToTop, { passive: true });
-
-        backToTop.addEventListener('click', function () {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    }
+    GhostPricingToggle.init();
 
     // =========================================================================
-    // Pricing Toggle (Monthly/Yearly)
+    // Scroll Reveal — shared library
     // =========================================================================
 
-    var pricingToggle = document.querySelector('.pricing-toggle');
-
-    if (pricingToggle) {
-        var buttons = pricingToggle.querySelectorAll('.pricing-toggle-button');
-        var monthlyPrices = document.querySelectorAll('[data-monthly-price]');
-        var yearlyPrices = document.querySelectorAll('[data-yearly-price]');
-        var periodLabels = document.querySelectorAll('[data-price-period]');
-
-        buttons.forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                buttons.forEach(function (b) { b.classList.remove('is-active'); });
-                btn.classList.add('is-active');
-
-                var period = btn.getAttribute('data-period');
-
-                monthlyPrices.forEach(function (el) {
-                    el.style.display = period === 'monthly' ? '' : 'none';
-                });
-                yearlyPrices.forEach(function (el) {
-                    el.style.display = period === 'yearly' ? '' : 'none';
-                });
-                periodLabels.forEach(function (el) {
-                    el.textContent = period === 'yearly' ? el.getAttribute('data-yearly-label') || 'per year' : el.getAttribute('data-monthly-label') || 'per month';
-                });
-            });
-        });
-    }
+    GhostScrollReveal.init({
+        selector: '.post-card, .cta-newsletter, .section-label',
+        visibleClass: 'is-visible',
+        threshold: 0.05,
+        rootMargin: '0px 0px -30px 0px'
+    });
 
     // =========================================================================
-    // Scroll-Triggered Reveal Animations
-    // =========================================================================
-
-    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        var revealElements = document.querySelectorAll('.post-card, .cta-newsletter, .section-label');
-        var viewportHeight = window.innerHeight;
-
-        var revealObserver = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.05,
-            rootMargin: '0px 0px -30px 0px'
-        });
-
-        revealElements.forEach(function (el) {
-            var rect = el.getBoundingClientRect();
-            if (rect.top >= viewportHeight) {
-                el.classList.add('reveal-on-scroll');
-                revealObserver.observe(el);
-            }
-        });
-    }
-
-    // =========================================================================
-    // Dark theme: force dark backgrounds on Ghost card types
+    // Dark theme: force dark backgrounds on Ghost card types (theme-specific)
     // =========================================================================
     // cards.min.css loads after our styles, so we override via JS
 
@@ -312,7 +175,7 @@
     });
 
     // =========================================================================
-    // Bloomberg-style table cell coloring
+    // Bloomberg-style table cell coloring (theme-specific)
     // =========================================================================
     // Auto-apply green/red color to table cells containing +/- values
 
@@ -334,7 +197,7 @@
     });
 
     // =========================================================================
-    // Full-bleed image positioning
+    // Full-bleed image positioning (theme-specific)
     // =========================================================================
 
     var ghContent = document.querySelector('.gh-content');
