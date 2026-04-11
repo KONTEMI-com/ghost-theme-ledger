@@ -53,106 +53,18 @@
     }
 
     // =========================================================================
-    // Table of Contents (TOC) Sidebar
+    // Table of Contents (TOC) Sidebar — shared library
     // =========================================================================
 
-    var tocNav = document.getElementById('post-toc-nav');
-    var tocSidebar = document.getElementById('post-toc');
-    var tocProgressBar = document.getElementById('post-toc-progress-bar');
-
-    if (tocNav && tocSidebar) {
-        var contentEl = document.querySelector('.post-full-content');
-
-        if (contentEl) {
-            var headings = contentEl.querySelectorAll('h2, h3');
-
-            if (headings.length >= 3) {
-                var headingData = [];
-
-                headings.forEach(function (heading, index) {
-                    if (!heading.id) {
-                        heading.id = 'heading-' + index;
-                    }
-
-                    var level = heading.tagName === 'H2' ? 2 : 3;
-
-                    var link = document.createElement('a');
-                    link.className = 'post-toc-link';
-                    link.href = '#' + heading.id;
-                    link.setAttribute('data-level', level);
-                    link.textContent = heading.textContent.trim();
-                    tocNav.appendChild(link);
-
-                    headingData.push({
-                        id: heading.id,
-                        element: heading,
-                        level: level
-                    });
-                });
-
-                var tocLinks = tocNav.querySelectorAll('.post-toc-link');
-
-                tocLinks.forEach(function (link) {
-                    link.addEventListener('click', function (e) {
-                        e.preventDefault();
-                        var targetId = this.getAttribute('href').slice(1);
-                        var target = document.getElementById(targetId);
-                        if (target) {
-                            var headerOffset = 80;
-                            var y = target.getBoundingClientRect().top + window.scrollY - headerOffset;
-                            window.scrollTo({ top: y, behavior: 'smooth' });
-                        }
-                    });
-                });
-
-                var tocObserver = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (entry) {
-                        if (entry.isIntersecting) {
-                            tocLinks.forEach(function (link) {
-                                link.classList.remove('is-active');
-                            });
-                            var activeLink = tocNav.querySelector('a[href="#' + entry.target.id + '"]');
-                            if (activeLink) {
-                                activeLink.classList.add('is-active');
-                            }
-                        }
-                    });
-                }, {
-                    rootMargin: '-80px 0px -70% 0px',
-                    threshold: 0
-                });
-
-                headingData.forEach(function (h) {
-                    tocObserver.observe(h.element);
-                });
-
-                var progressTicking = false;
-                function updateTocProgress() {
-                    if (!progressTicking) {
-                        window.requestAnimationFrame(function () {
-                            if (tocProgressBar && contentEl) {
-                                var contentRect = contentEl.getBoundingClientRect();
-                                var contentTop = contentRect.top + window.scrollY;
-                                var progress = (window.scrollY - contentTop + 200) / contentRect.height;
-                                progress = Math.max(0, Math.min(1, progress));
-                                tocProgressBar.style.width = (progress * 100) + '%';
-                            }
-                            progressTicking = false;
-                        });
-                        progressTicking = true;
-                    }
-                }
-
-                window.addEventListener('scroll', updateTocProgress, { passive: true });
-                updateTocProgress();
-
-            } else {
-                tocSidebar.classList.add('is-hidden');
-            }
-        } else {
-            tocSidebar.classList.add('is-hidden');
-        }
-    }
+    GhostTOC.init({
+        contentSelector: '.post-full-content',
+        navSelector: '#post-toc-nav',
+        sidebarSelector: '#post-toc',
+        progressBarSelector: '#post-toc-progress-bar',
+        classPrefix: 'post-toc',
+        minHeadings: 3,
+        headerOffset: 80
+    });
 
     // =========================================================================
     // Auth Form State Handling
@@ -438,27 +350,6 @@
         });
     }
 
-    // Hide ToC when full-width images are visible
-    // =========================================================================
-
-    var tocSidebarEl = document.getElementById('post-toc');
-    var fullWidthCards = document.querySelectorAll('.kg-width-full, .kg-width-wide');
-
-    if (tocSidebarEl && fullWidthCards.length > 0) {
-        var tocFullWidthObserver = new IntersectionObserver(function (entries) {
-            var anyVisible = entries.some(function (e) { return e.isIntersecting; });
-            if (anyVisible) {
-                tocSidebarEl.style.opacity = '0';
-                tocSidebarEl.style.pointerEvents = 'none';
-            } else {
-                tocSidebarEl.style.opacity = '1';
-                tocSidebarEl.style.pointerEvents = 'auto';
-            }
-        }, { threshold: 0.1 });
-
-        fullWidthCards.forEach(function (card) {
-            tocFullWidthObserver.observe(card);
-        });
-    }
+    // Wide-image TOC hiding is now handled by GhostTOC.init() above
 
 })();
